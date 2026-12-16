@@ -1,0 +1,27 @@
+# 빌드 결과물
+build/
+.gradle/
+.kotlin/
+*.apk
+*.aab
+
+# 내 PC 경로 / 서명 키 (절대 올리지 않음)
+local.properties
+keystore.properties
+keystore/
+*.jks
+*.keystore
+
+# 큰 인식 모델 (489MB) - 깃허브에 올릴 수 있는 크기(100MB)를 넘어서 릴리스 apk 안에만 있음
+app/src/main/assets/recog/big.onnx
+
+# PC 에서 학습할 때만 쓰는 도구와 사진 (앱을 빌드하는 데는 필요 없음)
+/lab/
+/tools/
+/data/
+
+# 에디터
+.idea/
+*.iml
+.DS_Store
+captures/

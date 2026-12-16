@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">사진코치</string>
+    <string name="a11y_label">사진코치 카메라 도우미</string>
+    <string name="a11y_summary">카메라 위에 구도 박스와 색감 보정을 띄워요</string>
+    <string name="a11y_desc">갤럭시 카메라를 열면 화면에 동그란 버튼이 생깁니다. 누르면 지금 보이는 카메라 화면을 분석해서 더 잘 나오는 구도를 흰 네모 박스로 보여주고, 장면에 맞게 색감을 자동으로 보정해 줍니다.\n\n카메라 화면 분석은 휴대폰 안에서만 하고, 화면이나 사진을 어디에도 보내지 않습니다 (인터넷 권한 없음).</string>
+</resources>
