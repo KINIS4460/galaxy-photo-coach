@@ -21,6 +21,12 @@
 
 그림은 에뮬레이터에서 찍은 실제 앱 화면입니다. 해변과 강아지는 시험용으로 AI로 만든 그림입니다.
 
+## 영상으로 보기
+
+[![갤럭시 사진 구도를 흰 박스로 맞추는 방법, 35초 영상](docs/video.jpg)](https://youtu.be/l-Bg_6gUjT8)
+
+그림을 누르면 유튜브에서 35초짜리 영상이 열립니다.
+
 ## 설치
 
 1. 폰에서 **[앱 받기](https://github.com/KINIS4460/galaxy-photo-coach/releases/latest/download/photo-coach.apk)** 를 누릅니다. (555MB, 안드로이드 11 이상 갤럭시. 설치할 때 빈 공간이 1.2GB쯤 필요합니다)
