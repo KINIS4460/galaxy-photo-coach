@@ -1,7 +1,6 @@
 package kr.photocoach.app.vision
 
 import android.graphics.Bitmap
-import android.util.Log
 import com.google.android.gms.tasks.Task
 import com.google.android.gms.tasks.Tasks
 import com.google.mlkit.vision.common.InputImage
@@ -11,6 +10,7 @@ import com.google.mlkit.vision.label.ImageLabeling
 import com.google.mlkit.vision.label.defaults.ImageLabelerOptions
 import com.google.mlkit.vision.objects.ObjectDetection
 import com.google.mlkit.vision.objects.defaults.ObjectDetectorOptions
+import kr.photocoach.app.L
 import kr.photocoach.core.Face
 import kr.photocoach.core.Obj
 import kr.photocoach.core.RectN
@@ -53,7 +53,7 @@ class Detectors {
     private fun <T> wait(t: Task<T>): T? = try {
         Tasks.await(t, 3, TimeUnit.SECONDS)
     } catch (e: Exception) {
-        Log.w(TAG, "mlkit: ${e.message}")
+        L.w("mlkit", e)
         null
     }
 

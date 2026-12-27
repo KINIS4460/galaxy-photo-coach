@@ -2,7 +2,7 @@ package kr.photocoach.app.vision
 
 import android.graphics.Bitmap
 import android.os.SystemClock
-import android.util.Log
+import kr.photocoach.app.L
 import kr.photocoach.core.Cam
 import kr.photocoach.core.CompositionResult
 import kr.photocoach.core.RectN
@@ -39,7 +39,7 @@ class SceneScan {
         val box: RectN,
         val cls: SubjectClass,
         val name: String,
-        /** 이름이 구체적인가 (물건·식물 같은 큰 갈래 이름이면 false) */
+        /** 이름이 구체적인가 (물건·전자제품·새 같은 넓은 이름이면 false) */
         val specific: Boolean,
         val conf: Float,
         val face: Boolean,
@@ -88,9 +88,11 @@ class SceneScan {
         init { add(first) }
 
         val name: String get() = big?.let { b -> b.name ?: Namer.objectName(null, cls) } ?: smallName
+        /** 목록에 보여 줄 말 — 확실하지 않으면 "전자제품 (컴퓨터 본체?)" */
+        val label: String get() = Namer.withGuess(name, big?.guess)
         val cls: SubjectClass get() = big?.cls?.takeIf { it != SubjectClass.UNKNOWN } ?: smallCls
         /** 구체적인 이름으로 알아봤나 (큰 모델이 봤으면 그 답) */
-        val specific: Boolean get() = big?.let { it.name != null } ?: smallSpecific
+        val specific: Boolean get() = big?.exact ?: smallSpecific
         /** 큰 모델이 벽·바닥·하늘 같은 배경으로 본 것 — 찍을 대상이 아니다 */
         val isBg: Boolean get() = big?.let { it.bg || it.vague } ?: false
         /** 이름 확신 (큰 모델이 이름을 붙였으면 그 확신) */
@@ -104,7 +106,9 @@ class SceneScan {
         }
 
         fun setBig(s: Seen, n: Namer.Naming?) {
-            if (n != null) big = n
+            // 전에 딱 알아본 것을, 다른 모습에서 갈래만 알아봤다고 넓은 이름으로 되돌리지 않는다
+            val b = big
+            if (n != null && !(b != null && b.exact && !n.exact && !n.bg && !n.vague && n.cls == b.cls)) big = n
             bigFor = s
             if (bigAsked === s) bigAsked = null
         }
@@ -229,9 +233,9 @@ class SceneScan {
                         o.box.inter(cand[j].box) >= 0.8f * o.box.area
                 }) continue
             val cls = if (nm.cls != SubjectClass.UNKNOWN) nm.cls else Namer.coarseClass(o.label)
-            val specific = nm.name != null
+            val specific = nm.exact
             val display = nm.name ?: Namer.objectName(o.label, cls)
-            val conf = if (specific) max(nm.conf, 0.35f) else 0.25f * o.conf.coerceIn(0f, 1f) + 0.1f
+            val conf = if (nm.name != null) max(nm.conf, 0.35f) else 0.25f * o.conf.coerceIn(0f, 1f) + 0.1f
             see(k, o.box, f, cls, display, specific, conf, face = false, yaw = 0f, cutBox = o.box)?.let { seen.add(it); objs++ }
         }
 
@@ -242,14 +246,14 @@ class SceneScan {
                 val nm = runCatching { name(listOf(reg.box))[0] }.getOrDefault(Namer.NONE)
                 if (!nm.bg && !nm.vague) {
                     val display = nm.name ?: "눈에 띄는 것"
-                    see(k, reg.box, f, nm.cls, display, nm.name != null, 0.2f + 0.4f * nm.conf, face = false, yaw = 0f, cutBox = reg.box)?.let { seen.add(it) }
+                    see(k, reg.box, f, nm.cls, display, nm.exact, 0.2f + 0.4f * nm.conf, face = false, yaw = 0f, cutBox = reg.box)?.let { seen.add(it) }
                 }
             }
         }
 
         for (s in seen) merge(s)
         release()
-        Log.d(Detectors.TAG, "scan: key ${k.id} heading=${heading?.roundToInt()} pitch=${pitch.roundToInt()} seen=${seen.joinToString { it.name }} things=${things.size}")
+        L.d { "scan: key ${k.id} heading=${heading?.roundToInt()} pitch=${pitch.roundToInt()} seen=${seen.joinToString { it.name }} things=${things.size}" }
         return progress()
     }
 
@@ -355,9 +359,9 @@ class SceneScan {
             val s = t.best
             val img = s.key.info?.img ?: break
             val n = runCatching { Namer.fromGuess(r.classifyCrop(r.cropOf(img, s.box))) }
-                .onFailure { Log.w(Detectors.TAG, "scan: big", it) }.getOrNull()
+                .onFailure { L.w("scan: big", it) }.getOrNull()
             t.setBig(s, n)
-            Log.i(Detectors.TAG, "scan: big #${t.id} → ${t.name}${if (t.isBg) " (배경)" else ""} ${n?.labels ?: ""}")
+            L.d { "scan: big #${t.id} → ${t.name}${if (t.isBg) " (배경)" else ""} ${n?.labels ?: ""}" }
         }
     }
 
@@ -389,14 +393,14 @@ class SceneScan {
             val sh = SubjectLock.shapeOf(s.box, faces, food)
             val cls = SubjectLock.clsOf(sh, t.cls)
             val sub = SubjectLock.subjectOf(sh, s.box, info.img.w.toFloat() / info.img.h, s.yaw, cls, if (cls == SubjectClass.PERSON) null else t.name)
-            val comp = runCatching { frame(info, sub) }.onFailure { Log.w(Detectors.TAG, "scan: framing", it) }.getOrNull()
+            val comp = runCatching { frame(info, sub) }.onFailure { L.w("scan: framing", it) }.getOrNull()
             t.comp = comp
             t.advice = advice(cls, sub, comp, k)
-            val n = (seenNames[t.name] ?: 0) + 1
-            seenNames[t.name] = n
-            val label = if (n == 1) t.name else "${t.name} $n"
+            val n = (seenNames[t.label] ?: 0) + 1
+            seenNames[t.label] = n
+            val label = if (n == 1) t.label else "${t.label} $n"
             out.add(Pick(t.id, label, cls, t.dir, thumbOf(info, s.box), t.advice, score(t)))
-            Log.i(Detectors.TAG, "scan: pick #${t.id} $label cls=$cls score=${"%.2f".format(score(t))} seen=${t.count} rad=${"%.1f".format(t.rad)} cut=${s.cut} heading=${headingOf(t.dir)?.roundToInt()} advice=${t.advice}")
+            L.d { "scan: pick #${t.id} $label cls=$cls score=${"%.2f".format(score(t))} seen=${t.count} rad=${"%.1f".format(t.rad)} cut=${s.cut} heading=${headingOf(t.dir)?.roundToInt()} advice=${t.advice}" }
         }
         // 뽑히지 않은 것들의 이미지는 버린다
         val keep = top.map { it.id }.toHashSet()

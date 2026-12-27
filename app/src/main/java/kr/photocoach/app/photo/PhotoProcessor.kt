@@ -7,8 +7,8 @@ import android.graphics.ColorSpace
 import android.graphics.ImageDecoder
 import android.net.Uri
 import android.provider.MediaStore
-import android.util.Log
 import androidx.exifinterface.media.ExifInterface
+import kr.photocoach.app.L
 import kr.photocoach.app.Prefs
 import kr.photocoach.app.vision.Detectors
 import kr.photocoach.app.vision.SceneAnalyzer
@@ -22,6 +22,11 @@ import kotlin.math.sqrt
  * 찍은 사진(원본)은 그대로 두고, 장면에 맞게 색감을 보정한 사본을 DCIM/사진코치 에 저장한다.
  */
 class PhotoProcessor(private val ctx: Context) {
+    init {
+        // 예전에 보정하다 앱이 꺼져서 남은 임시 사진이 있으면 지운다
+        runCatching { ctx.cacheDir.listFiles { f -> f.name.startsWith("grade_") }?.forEach { it.delete() } }
+    }
+
     private val detectors by lazy { Detectors() }
     private val analyzer by lazy { SceneAnalyzer(detectors) }
 
@@ -44,7 +49,7 @@ class PhotoProcessor(private val ctx: Context) {
                 }
             }
         } catch (e: Throwable) {
-            Log.w(TAG, "decode: ${e.message}")
+            L.w("decode", e)
             return null
         }
         try {
@@ -68,15 +73,19 @@ class PhotoProcessor(private val ctx: Context) {
             // 3) 저장 (JPEG + 원본 촬영 정보)
             val base = name.substringBeforeLast('.')
             val outName = "${base}_보정.jpg"
+            // 임시 파일에는 사진과 촬영 위치가 그대로 들어 있다 → 저장에 실패해도 꼭 지운다
             val tmp = File(ctx.cacheDir, "grade_${System.nanoTime()}.jpg")
-            tmp.outputStream().use { bmp.compress(Bitmap.CompressFormat.JPEG, 95, it) }
-            copyExif(src, tmp, w, bmp.height)
-            val uri = insert(outName, tmp) ?: return null
-            tmp.delete()
+            val uri = try {
+                tmp.outputStream().use { bmp.compress(Bitmap.CompressFormat.JPEG, 95, it) }
+                copyExif(src, tmp, w, bmp.height)
+                insert(outName, tmp) ?: return null
+            } finally {
+                tmp.delete()
+            }
             val thumb = scaled(bmp, 160).let { if (it === bmp) Bitmap.createScaledBitmap(bmp, 160, 160 * bmp.height / max(1, w), true) else it }
             return Result(uri, res.scene, res.grade?.summary ?: "", thumb)
         } catch (e: Throwable) {
-            Log.w(TAG, "process: ${e.message}", e)
+            L.w("process", e)
             return null
         } finally {
             bmp.recycle()
@@ -111,7 +120,7 @@ class PhotoProcessor(private val ctx: Context) {
             out.setAttribute(ExifInterface.TAG_PIXEL_Y_DIMENSION, h.toString())
             out.saveAttributes()
         } catch (e: Exception) {
-            Log.w(TAG, "exif: ${e.message}")
+            L.w("exif", e)
         }
     }
 
@@ -130,7 +139,7 @@ class PhotoProcessor(private val ctx: Context) {
             cr.update(uri, ContentValues().apply { put(MediaStore.Images.Media.IS_PENDING, 0) }, null, null)
             uri
         } catch (e: Exception) {
-            Log.w(TAG, "save: ${e.message}")
+            L.w("save", e)
             runCatching { cr.delete(uri, null, null) }
             null
         }

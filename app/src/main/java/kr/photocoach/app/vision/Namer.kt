@@ -1,6 +1,6 @@
 package kr.photocoach.app.vision
 
-import android.util.Log
+import kr.photocoach.app.L
 import kr.photocoach.core.Img
 import kr.photocoach.core.RectN
 import kr.photocoach.core.SubjectClass
@@ -14,7 +14,7 @@ import kr.photocoach.core.SubjectClass
 object Namer {
     class Naming(
         val cls: SubjectClass,
-        /** 구체적인 이름 (모를 때 null) */
+        /** 이름 (모를 때 null). 무엇인지 확실하지 않으면 넓은 이름 — 참새인지 모르겠으면 '새' */
         val name: String?,
         val conf: Float,
         val labels: String = "",
@@ -24,14 +24,23 @@ object Namer {
         val surface: Boolean = false,
         /** 이름은 모르겠고 배경 쪽에 가까운 것 (둘러보기에서 뺀다) */
         val vague: Boolean = false,
-    )
+        /** 이름이 넓은 이름이 아니라 딱 그 이름인가 */
+        val exact: Boolean = name != null,
+        /** 딱 그 이름이라고 할 만큼 확실하지는 않지만 가장 그럴듯한 것 — "전자제품 (컴퓨터 본체?)" 처럼 물음표를 붙여 보여 준다 */
+        val guess: String? = null,
+    ) {
+        /** 사람에게 보여 줄 말 */
+        val label: String? get() = name?.let { withGuess(it, guess) }
+    }
+
+    fun withGuess(name: String, guess: String?): String = if (guess == null) name else "$name ($guess?)"
 
     val NONE = Naming(SubjectClass.UNKNOWN, null, 0f)
 
-    /** 이름을 붙일 만큼 확신 (가장 그럴듯한 이름의 확률) */
-    private const val NAME_MIN = 0.22f
     /** 갈래(사람·음식·물건 …)를 정할 만큼 확신 (같은 갈래 이름들의 확률 합) */
     private const val CLASS_MIN = 0.45f
+    /** 물음표를 붙여서라도 이름을 말해 줄 만큼 */
+    private const val GUESS_MIN = 0.25f
     /** 배경으로 볼 만큼 (배경 낱말들의 확률 합) */
     private const val BG_MIN = 0.5f
     /** 이름을 모를 때 이만큼만 배경 같아도 뺀다 */
@@ -50,7 +59,7 @@ object Namer {
             try {
                 return fromGuess(big.classify(img, listOf(box))[0])
             } catch (t: Throwable) {
-                Log.w(Detectors.TAG, "recog: big classify", t)
+                L.w("recog: big classify", t)
             }
         }
         return name(d, img, box)
@@ -64,7 +73,7 @@ object Namer {
             val gs = try {
                 r.classify(img, boxes.filterIndexed { i, _ -> ok[i] })
             } catch (t: Throwable) {
-                Log.w(Detectors.TAG, "recog: classify", t)
+                L.w("recog: classify", t)
                 null
             }
             if (gs != null) {
@@ -79,13 +88,14 @@ object Namer {
     fun fromGuess(g: Recognizer.Guess): Naming {
         val bg = g.bgP >= BG_MIN || (g.word.bg && g.p >= 0.3f)
         val (topCls, topP) = g.topGroup
-        val cls = if (bg) SubjectClass.UNKNOWN else if (topP >= CLASS_MIN) topCls else if (g.p >= NAME_MIN) g.word.cls else SubjectClass.UNKNOWN
-        // 이름의 갈래가 확실한 갈래와 다르면 (물건 쪽이 확실한데 1등 이름은 '소주') 그 이름은 믿지 않는다 → 갈래 이름만
-        val clash = topP >= CLASS_MIN && topCls != SubjectClass.UNKNOWN && g.word.cls != topCls
-        val name = if (!bg && !g.word.bg && g.p >= NAME_MIN && !clash) g.word.ko else null
+        val named = g.named?.takeIf { !bg }
+        val cls = if (bg) SubjectClass.UNKNOWN else if (topP >= CLASS_MIN) topCls else named?.cls ?: SubjectClass.UNKNOWN
+        val name = named?.ko
         val surface = g.surfaceP >= BG_MIN || (g.word.surface && g.p >= 0.3f)
         val vague = !bg && name == null && (g.word.bg || g.bgP >= VAGUE_BG)
-        return Naming(cls, name, g.p, g.toString(), bg, surface, vague)
+        val exact = named?.exact == true
+        val guess = g.word.ko.takeIf { !bg && !exact && g.p >= GUESS_MIN && !g.word.hide && !g.word.bg && it != name }
+        return Naming(cls, name, named?.p ?: g.p, g.toString(), bg, surface, vague, exact, guess)
     }
 
     private fun mlkit(d: Detectors, img: Img, box: RectN): Naming {

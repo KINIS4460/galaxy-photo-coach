@@ -20,7 +20,6 @@ import android.os.Looper
 import android.os.SystemClock
 import android.os.VibrationEffect
 import android.os.Vibrator
-import android.util.Log
 import android.view.Display
 import android.view.OrientationEventListener
 import android.view.accessibility.AccessibilityEvent
@@ -141,7 +140,7 @@ class CoachService : AccessibilityService(), OverlayController.Callbacks, Shared
         super.onServiceConnected()
         prefs = App.prefs
         ov = OverlayController(this, this)
-        grabber = FrameGrabber(this, exec)
+        grabber = FrameGrabber(this, exec, ::cameraInFront)
         orient = OrientationTracker(this)
         lock = SubjectLock(this)
         lock.onRotation = { ov.guide.postInvalidateOnAnimation() }
@@ -204,6 +203,27 @@ class CoachService : AccessibilityService(), OverlayController.Callbacks, Shared
     private val checkRun = Runnable { checkForeground() }
     private val periodicRun = Runnable { checkForeground() }
     private val stopWatcherRun = Runnable { if (!camActive) watcher?.stop() }
+
+    /**
+     * 카메라 창(id)이 지금 정말 맨 앞에 있나 — 전체 화면을 찍기 직전·직후에 다시 본다 (아무 스레드에서나).
+     * checkForeground 는 창이 바뀐 뒤 조금 늦게 돌아서, 그 사이에 찍힌 다른 앱 화면이나 알림창이 끼어들 수 있다.
+     */
+    private fun cameraInFront(id: Int): Boolean {
+        if (!connected || id < 0) return false
+        val ws = try { windows } catch (e: Exception) { return false }
+        val r = Rect()
+        var over = 0L
+        for (w in ws.sortedByDescending { it.layer }) {
+            w.getBoundsInScreen(r)
+            val area = r.width().toLong() * r.height()
+            when (w.type) {
+                AccessibilityWindowInfo.TYPE_SYSTEM -> over = max(over, area)
+                AccessibilityWindowInfo.TYPE_APPLICATION -> return w.id == id && over <= area / 2
+                else -> {}
+            }
+        }
+        return false
+    }
 
     private fun checkForeground() {
         if (!connected) return
@@ -327,7 +347,7 @@ class CoachService : AccessibilityService(), OverlayController.Callbacks, Shared
     // ---------------- 대상 고르기 ----------------
 
     override fun onPickSubject() {
-        Log.i(TAG, "pick: start cam=$camActive picking=$picking")
+        L.d { "pick: start cam=$camActive picking=$picking" }
         if (!camActive || picking) return
         if (!prefs.compOn) prefs.compOn = true
         picking = true
@@ -340,7 +360,7 @@ class CoachService : AccessibilityService(), OverlayController.Callbacks, Shared
     }
 
     private fun grabForPick(attempt: Int, waited: Int = 0) {
-        Log.i(TAG, "pick: grab #$attempt cam=$camActive picking=$picking win=$camWindowId sensor=${lock.ready}")
+        L.d { "pick: grab #$attempt cam=$camActive picking=$picking win=$camWindowId sensor=${lock.ready}" }
         if (!camActive || !picking) return
         // 자세 센서가 자리 잡을 때까지 잠깐 기다린다 (멈춘 화면과 자세가 같은 순간이어야 함)
         if (!lock.ready && lock.hasSensor && waited < 700) {
@@ -354,7 +374,7 @@ class CoachService : AccessibilityService(), OverlayController.Callbacks, Shared
         val tNs = SystemClock.elapsedRealtimeNanos()
         grabber.grab(id, bounds) { frame, err ->
             if (frame == null) {
-                Log.i(TAG, "pick: grab failed err=$err")
+                L.d { "pick: grab failed err=$err" }
                 main.post {
                     if (attempt < 4) main.postDelayed({ grabForPick(attempt + 1) }, if (err == ERROR_TAKE_SCREENSHOT_INTERVAL_TIME_SHORT) 200L else 400L)
                     else { picking = false; ov.showToast(null, "카메라 화면을 가져오지 못했어요 · 다시 해 주세요") }
@@ -364,7 +384,7 @@ class CoachService : AccessibilityService(), OverlayController.Callbacks, Shared
             try {
                 val u = upright(frame, bounds, rot, null)
                 if (u == null) {
-                    Log.i(TAG, "pick: no preview in ${frame.bmp.width}x${frame.bmp.height}")
+                    L.d { "pick: no preview in ${frame.bmp.width}x${frame.bmp.height}" }
                     main.post { picking = false; ov.showToast(null, "카메라 화면을 찾지 못했어요") }
                     return@grab
                 }
@@ -380,14 +400,14 @@ class CoachService : AccessibilityService(), OverlayController.Callbacks, Shared
                 val show = Bitmap.createScaledBitmap(frame.bmp, max(1, frame.bmp.width / 2), max(1, frame.bmp.height / 2), true)
                 val dst = RectF(frame.originX.toFloat(), frame.originY.toFloat(),
                     (frame.originX + frame.bmp.width).toFloat(), (frame.originY + frame.bmp.height).toFloat())
-                Log.i(TAG, "pick: ready faces=${info.det.faces.size} objs=${info.det.objects.size} gyro=$hasR preview=$pf rot=$rot disp=$disp")
+                L.d { "pick: ready faces=${info.det.faces.size} objs=${info.det.objects.size} gyro=$hasR preview=$pf rot=$rot disp=$disp" }
                 main.post {
-                    if (!camActive || !picking) { Log.i(TAG, "pick: dropped cam=$camActive picking=$picking"); show.recycle(); return@post }
+                    if (!camActive || !picking) { L.d { "pick: dropped cam=$camActive picking=$picking" }; show.recycle(); return@post }
                     ov.showPicker(show, dst, pf, rot)
-                    Log.i(TAG, "pick: picker shown=${ov.pickerShown}")
+                    L.d { "pick: picker shown=${ov.pickerShown}" }
                 }
             } catch (t: Throwable) {
-                Log.w(TAG, "pick", t)
+                L.w("pick", t)
                 main.post { picking = false }
             } finally {
                 frame.bmp.recycle()
@@ -443,7 +463,7 @@ class CoachService : AccessibilityService(), OverlayController.Callbacks, Shared
 
     /** 메뉴의 "대상 고르기" */
     override fun onSubjectMenu() {
-        Log.i(TAG, "scan: menu cam=$camActive picking=$picking scanning=$scanning locked=${lock.active}")
+        L.d { "scan: menu cam=$camActive picking=$picking scanning=$scanning locked=${lock.active}" }
         if (!camActive || picking) return
         if (scanning) return
         // 고정된 대상이 있으면 결과 목록 (다른 것 고르기 · 해제 · 다시 둘러보기)
@@ -541,7 +561,7 @@ class CoachService : AccessibilityService(), OverlayController.Callbacks, Shared
                     }
                 }
             } catch (t: Throwable) {
-                Log.w(TAG, "scan: key", t)
+                L.w("scan: key", t)
             } finally {
                 frame.bmp.recycle()
             }
@@ -600,7 +620,7 @@ class CoachService : AccessibilityService(), OverlayController.Callbacks, Shared
             val n = try {
                 Namer.fromGuess(r.classifyCrop(ask.crop))
             } catch (t: Throwable) {
-                Log.w(TAG, "scan: big", t)
+                L.w("scan: big", t)
                 null
             }
             bigDone.add(ask to n)
@@ -615,7 +635,7 @@ class CoachService : AccessibilityService(), OverlayController.Callbacks, Shared
             val (a, n) = bigDone.poll() ?: break
             if (gen == scanGen && scan.bigAnswer(a, n)) {
                 changed = true
-                Log.i(TAG, "scan: big #${a.thing.id} → ${a.thing.name}${if (a.thing.isBg) " (배경)" else ""} ${n?.labels ?: ""}")
+                L.d { "scan: big #${a.thing.id} → ${a.thing.name}${if (a.thing.isBg) " (배경)" else ""} ${n?.labels ?: ""}" }
             }
         }
         if (changed && scanning) {
@@ -650,14 +670,14 @@ class CoachService : AccessibilityService(), OverlayController.Callbacks, Shared
                     scan.finishBig(big, SystemClock.uptimeMillis() + BIG_FINISH_MS)
                 }
             } catch (t: Throwable) {
-                Log.w(TAG, "scan: big finish", t)
+                L.w("scan: big finish", t)
             }
             scheduleBigRelease()
             val an = analyzer
             val picks = try {
                 scan.finish { info, sub -> an?.frameOnce(info, sub) }
             } catch (t: Throwable) {
-                Log.w(TAG, "scan: finish", t)
+                L.w("scan: finish", t)
                 emptyList()
             }
             main.post {
@@ -723,7 +743,7 @@ class CoachService : AccessibilityService(), OverlayController.Callbacks, Shared
     override fun onScanFinish() = finishScan()
 
     override fun onScanCancel() {
-        Log.i(TAG, "scan: cancel")
+        L.d { "scan: cancel" }
         cancelScan()
     }
 
@@ -767,7 +787,7 @@ class CoachService : AccessibilityService(), OverlayController.Callbacks, Shared
                 name = scan.lastPicks.firstOrNull { it.id == id }?.name ?: t.name
                 dir = t.dir
             }
-            Log.i(TAG, "scan: choose #$id ok=$ok name=$name")
+            L.d { "scan: choose #$id ok=$ok name=$name" }
             val ok2 = ok
             main.post {
                 if (gen != scanGen || !camActive) return@post
@@ -793,7 +813,7 @@ class CoachService : AccessibilityService(), OverlayController.Callbacks, Shared
         val now = SystemClock.uptimeMillis()
         if (r.blurry || now - lastBlurLog > 3000) {
             lastBlurLog = now
-            Log.d(TAG, "blur: $r box=$box")
+            L.d { "blur: $r box=$box" }
         }
         return r.blurry
     }
@@ -833,7 +853,7 @@ class CoachService : AccessibilityService(), OverlayController.Callbacks, Shared
         val n = Namer.fromGuess(g)
         bgBox = sub.box
         bgAt = now
-        if (n.surface != bgWas) Log.i(TAG, "comp: subject surface=${n.surface} ($g)")
+        if (n.surface != bgWas) L.d { "comp: subject surface=${n.surface} ($g)" }
         bgWas = n.surface
         return bgWas
     }
@@ -846,7 +866,7 @@ class CoachService : AccessibilityService(), OverlayController.Callbacks, Shared
     }
 
     override fun onPickDone(points: List<PointF>, tap: Boolean) {
-        Log.i(TAG, "pick: done n=${points.size} tap=$tap")
+        L.d { "pick: done n=${points.size} tap=$tap" }
         exec.execute {
             val ctx = pickCtx
             var shown: RectF? = null
@@ -857,9 +877,9 @@ class CoachService : AccessibilityService(), OverlayController.Callbacks, Shared
                     val faces = ctx.info.det.faces.filter { it.conf >= 0.45f }
                     val inFaces = faces.filter { box.inter(it.box) > 0.5f * it.box.area }
                     val yaw = inFaces.maxByOrNull { it.box.h }?.yaw ?: 0f
-                    val (what, name) = if (inFaces.isNotEmpty()) SubjectClass.PERSON to null else subjectWhat(ctx.info.img, box)
-                    whatName = name
-                    ok = lock.begin(ctx.info.img, box, ctx.geo, ctx.R, faces.map { it.box }, yaw, ctx.info.scene == SceneType.FOOD, what, name)
+                    val n = if (inFaces.isNotEmpty()) Namer.Naming(SubjectClass.PERSON, null, 1f) else subjectWhat(ctx.info.img, box)
+                    whatName = n.label
+                    ok = lock.begin(ctx.info.img, box, ctx.geo, ctx.R, faces.map { it.box }, yaw, ctx.info.scene == SceneType.FOOD, n.cls, n.name)
                     if (ok) {
                         shown = lock.boxToScreen(box, ctx.geo)
                         // 구도는 지금 한 번만 정해서 대상 기준으로 붙여 둔다 (화면마다 다시 계산하지 않음 → 박스가 한 곳에)
@@ -868,13 +888,13 @@ class CoachService : AccessibilityService(), OverlayController.Callbacks, Shared
                         if (sub != null && an != null) {
                             runCatching { an.frameOnce(ctx.info, sub) }
                                 .onSuccess { lock.setTarget(it, ctx.geo) }
-                                .onFailure { Log.w(TAG, "pick: framing", it) }
+                                .onFailure { L.w("pick: framing", it) }
                         }
                     }
                 }
             }
             pickCtx = null
-            Log.i(TAG, "pick: result ok=$ok shown=$shown ctx=${ctx != null}")
+            L.d { "pick: result ok=$ok shown=$shown ctx=${ctx != null}" }
             val ok2 = ok
             val r = shown
             main.post {
@@ -892,16 +912,16 @@ class CoachService : AccessibilityService(), OverlayController.Callbacks, Shared
     @Volatile private var whatName: String? = null
 
     /** exec 스레드: 고른 부분만 잘라 무엇인지 본다 (사람·동물·음식 … + 한국어 이름) */
-    private fun subjectWhat(img: kr.photocoach.core.Img, box: RectN): Pair<SubjectClass, String?> {
-        val d = detectors ?: return SubjectClass.UNKNOWN to null
+    private fun subjectWhat(img: kr.photocoach.core.Img, box: RectN): Namer.Naming {
+        val d = detectors ?: return Namer.NONE
         return try {
             val n = Namer.nameBest(d, img, box, BIG_PICK_WAIT_MS)
             scheduleBigRelease()
-            Log.i(TAG, "pick: what=${n.cls} name=${n.name} labels=${n.labels}")
-            n.cls to n.name
+            L.d { "pick: what=${n.cls} name=${n.label} labels=${n.labels}" }
+            n
         } catch (t: Throwable) {
-            Log.w(TAG, "pick: label", t)
-            SubjectClass.UNKNOWN to null
+            L.w("pick: label", t)
+            Namer.NONE
         }
     }
 
@@ -940,7 +960,7 @@ class CoachService : AccessibilityService(), OverlayController.Callbacks, Shared
     private fun updateWatcher() {
         if (camActive && prefs.colorOn && hasPhotoPermission()) {
             main.removeCallbacks(stopWatcherRun)
-            val w = watcher ?: PhotoWatcher(this, main) { onShot(it) }.also { watcher = it }
+            val w = watcher ?: PhotoWatcher(this, main, { prefs.cameraPkgs }) { onShot(it) }.also { watcher = it }
             w.start()
         } else if (camActive) {
             watcher?.stop()
@@ -1008,7 +1028,7 @@ class CoachService : AccessibilityService(), OverlayController.Callbacks, Shared
                 try {
                     process(frame, snap)
                 } catch (t: Throwable) {
-                    Log.w(TAG, "analyze", t)
+                    L.w("analyze", t)
                 } finally {
                     frame.bmp.recycle()
                 }
@@ -1027,6 +1047,8 @@ class CoachService : AccessibilityService(), OverlayController.Callbacks, Shared
 
     /** exec 스레드 */
     private fun process(frame: FrameGrabber.Frame, snap: Snap) {
+        // 찍는 사이에 카메라를 나갔으면 보지 않고 버린다
+        if (snap.token != loopToken) return
         if (snap.scanNodes) {
             val root = windowRoot(snap.windowId)
             locator.scanNodes(root, snap.screen, snap.pkg)
@@ -1046,7 +1068,7 @@ class CoachService : AccessibilityService(), OverlayController.Callbacks, Shared
         // 창 캡처가 까맣게만 나오면 (기기에 따라) 전체 화면 캡처로 바꾼다
         if (!frame.wholeScreen) {
             if (isBlack(up)) {
-                if (++blackFrames >= 3) { grabber.windowCapture = false; Log.i(TAG, "window capture black → whole screen") }
+                if (++blackFrames >= 3) { grabber.windowCapture = false; L.d { "window capture black → whole screen" } }
                 up.recycle()
                 return
             }
@@ -1065,9 +1087,9 @@ class CoachService : AccessibilityService(), OverlayController.Callbacks, Shared
         val aspect = up.width.toFloat() / up.height
         if (t0 - lastLog > 3000) {
             lastLog = t0
-            Log.d(TAG, "frame ${frame.bmp.width}x${frame.bmp.height} whole=${frame.wholeScreen} preview=$pv rot=$rot " +
+            L.d { "frame ${frame.bmp.width}x${frame.bmp.height} whole=${frame.wholeScreen} preview=$pv rot=$rot " +
                 "scene=${res.scene} faces=${res.det.faces.size} objs=${res.det.objects.size} hint=${res.comp?.hint} " +
-                "hz=${res.horizon} ${SystemClock.uptimeMillis() - t0}ms")
+                "hz=${res.horizon} ${SystemClock.uptimeMillis() - t0}ms" }
         }
         up.recycle()
 
@@ -1132,7 +1154,7 @@ class CoachService : AccessibilityService(), OverlayController.Callbacks, Shared
             state = GuideView.State(pf, target, keep, msg, reason, rot, !frame.wholeScreen, snap.grid, line, tilt, disp = snap.disp)
             becameGood = keep
             if (comp.hint != lastHint) {
-                Log.d(TAG, "comp: $lastHint → ${comp.hint} gain=%.2f".format(comp.score - comp.currentScore))
+                L.d { "comp: $lastHint → ${comp.hint} gain=%.2f".format(comp.score - comp.currentScore) }
                 lastHint = comp.hint
             }
         }

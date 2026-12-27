@@ -121,13 +121,7 @@ object RecogPrep {
         }
     }
 
-    /** 장면 낱말 중 '곳' (하늘·바다·산·숲·도시 풍경 같은 배경은 빼고) — 물체 상자의 이름은 될 수 없다. tools/train_student.py PLACES 와 같게 */
-    val PLACES = setOf(
-        "거리", "골목길", "횡단보도", "공원", "놀이터", "운동장·경기장", "수영장", "무대·공연장", "방", "거실", "부엌",
-        "욕실", "사무실", "책상 위", "교실·도서관", "카페", "식당", "가게 안", "시장", "역·공항", "주차장", "캠핑장",
-    )
-
-    /** 물체 상자용: place 가 참인 낱말('곳')의 확률을 0 으로 하고 나머지끼리 다시 나눈다 (책상 위 키보드를 '책상 위' 라고 부르지 않게) */
+    /** place 가 참인 자리의 확률을 0 으로 하고 나머지끼리 다시 나눈다 */
     fun dropPlaces(p: FloatArray, place: BooleanArray) {
         var keep = 0f
         for (k in p.indices) if (place[k]) p[k] = 0f else keep += p[k]

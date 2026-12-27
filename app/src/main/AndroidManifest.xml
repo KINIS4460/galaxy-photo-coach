@@ -54,5 +54,16 @@
                 android:name="android.accessibilityservice"
                 android:resource="@xml/coach_service" />
         </service>
+
+        <!-- 라이브러리에 딸린 사용 통계 부품을 뺀다. 인터넷 권한이 없어 어차피 못 보내지만, 아예 돌지도 쌓이지도 않게 -->
+        <!-- 인식 엔진(ONNX Runtime)의 통계: 앱을 켤 때마다 도는 것 -->
+        <provider
+            android:name="ai.onnxruntime.TelemetryInitializer"
+            android:authorities="${applicationId}.onnxruntime_telemetry_initializer"
+            tools:node="remove" />
+        <!-- 구글 ML Kit 의 통계: 보낼 곳을 모르면 폰에 쌓지도 않는다 -->
+        <service
+            android:name="com.google.android.datatransport.runtime.backends.TransportBackendDiscovery"
+            tools:node="remove" />
     </application>
 </manifest>

@@ -137,7 +137,7 @@ private fun analyzePhoto(ctx: Context, uri: Uri): Analyzed {
             }.also { Recognizer.releaseBigLater() }
         }
         return Analyzed(displayName(ctx, uri), bmp, px, res.stats, res.scene, res.det.faces.isNotEmpty(), res.comp,
-            nm?.name ?: nm?.cls?.takeIf { it != SubjectClass.UNKNOWN }?.ko, nm?.surface == true)
+            nm?.label ?: nm?.cls?.takeIf { it != SubjectClass.UNKNOWN }?.ko, nm?.surface == true)
     } finally {
         det.close()
         if (small !== bmp) small.recycle()

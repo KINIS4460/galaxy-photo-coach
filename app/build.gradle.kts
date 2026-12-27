@@ -19,8 +19,8 @@ android {
         applicationId = "kr.photocoach.app"
         minSdk = 30          // 접근성 화면 캡처(takeScreenshot)가 안드로이드 11부터
         targetSdk = 35
-        versionCode = 9
-        versionName = "1.8"
+        versionCode = 10
+        versionName = "1.9"
         // 라이브러리에 딸린 수십 개 언어 문자열은 빼고 한국어·영어만
         resourceConfigurations += listOf("ko", "en")
     }
@@ -96,6 +96,6 @@ dependencies {
     implementation("com.google.mlkit:face-detection:16.1.7")
     implementation("com.google.mlkit:object-detection:17.0.2")
     implementation("com.google.mlkit:image-labeling:17.0.9")
-    // 학습한 인식 모델 (물체 이름 490개) 돌리기
+    // 학습한 인식 모델 (물체 이름 864개) 돌리기
     implementation("com.microsoft.onnxruntime:onnxruntime-android:1.32.0")
 }

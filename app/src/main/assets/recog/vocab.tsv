@@ -1,490 +1,892 @@
-사람	PERSON		PORTRAIT
-아기	PERSON		PORTRAIT
-아이	PERSON		PORTRAIT
-사람들	PERSON	group	GROUP
-커플	PERSON		PORTRAIT
-얼굴	PERSON		PORTRAIT
-셀카	PERSON		PORTRAIT
-손	PERSON		
-발	PERSON		
-어르신	PERSON		PORTRAIT
-학생	PERSON		PORTRAIT
-운동하는 사람	PERSON		PORTRAIT
-공연하는 사람	PERSON		PORTRAIT
-신랑·신부	PERSON		PORTRAIT
-강아지	ANIMAL		PET
-고양이	ANIMAL		PET
-새	ANIMAL		PET
-비둘기	ANIMAL		PET
-참새	ANIMAL		PET
-까치	ANIMAL		PET
-까마귀	ANIMAL		PET
-오리	ANIMAL		PET
-거위	ANIMAL		PET
-백조	ANIMAL		PET
-닭	ANIMAL		PET
-갈매기	ANIMAL		PET
-독수리	ANIMAL		PET
-부엉이	ANIMAL		PET
-앵무새	ANIMAL		PET
-공작	ANIMAL		PET
-펭귄	ANIMAL		PET
-홍학	ANIMAL		PET
-물고기	ANIMAL		PET
-금붕어	ANIMAL		PET
-비단잉어	ANIMAL		PET
-거북이	ANIMAL		PET
-토끼	ANIMAL		PET
-햄스터	ANIMAL		PET
-다람쥐	ANIMAL		PET
-쥐	ANIMAL		PET
-말	ANIMAL		PET
-소	ANIMAL		PET
-돼지	ANIMAL		PET
-양	ANIMAL		PET
-염소	ANIMAL		PET
-사슴	ANIMAL		PET
-알파카	ANIMAL		PET
-곰	ANIMAL		PET
-판다	ANIMAL		PET
-호랑이	ANIMAL		PET
-사자	ANIMAL		PET
-코끼리	ANIMAL		PET
-기린	ANIMAL		PET
-얼룩말	ANIMAL		PET
-원숭이	ANIMAL		PET
-여우	ANIMAL		PET
-너구리	ANIMAL		PET
-고슴도치	ANIMAL		PET
-수달	ANIMAL		PET
-물개	ANIMAL		PET
-돌고래	ANIMAL		PET
-고래	ANIMAL		PET
-상어	ANIMAL		PET
-해파리	ANIMAL		PET
-문어	ANIMAL		PET
-게	ANIMAL		PET
-새우	ANIMAL		PET
-불가사리	ANIMAL		PET
-나비	ANIMAL		PET
-벌	ANIMAL		PET
-잠자리	ANIMAL		PET
-무당벌레	ANIMAL		PET
-개미	ANIMAL		PET
-거미	ANIMAL		PET
-달팽이	ANIMAL		PET
-개구리	ANIMAL		PET
-뱀	ANIMAL		PET
-도마뱀	ANIMAL		PET
-악어	ANIMAL		PET
-곤충	ANIMAL		PET
-매미	ANIMAL		PET
-낙타	ANIMAL		PET
-캥거루	ANIMAL		PET
-코알라	ANIMAL		PET
-밥	FOOD		FOOD
-김밥	FOOD		FOOD
-비빔밥	FOOD		FOOD
-떡볶이	FOOD		FOOD
-라면	FOOD		FOOD
-짜장면	FOOD		FOOD
-짬뽕	FOOD		FOOD
-냉면	FOOD		FOOD
-국수	FOOD		FOOD
-쌀국수	FOOD		FOOD
-김치	FOOD		FOOD
-김치찌개	FOOD		FOOD
-된장찌개	FOOD		FOOD
-국·탕	FOOD		FOOD
-삼계탕	FOOD		FOOD
-삼겹살	FOOD		FOOD
-불고기	FOOD		FOOD
-갈비	FOOD		FOOD
-족발·보쌈	FOOD		FOOD
-순대	FOOD		FOOD
-어묵	FOOD		FOOD
-만두	FOOD		FOOD
-전	FOOD		FOOD
-떡	FOOD		FOOD
-호떡·붕어빵	FOOD		FOOD
-반찬	FOOD		FOOD
-도시락	FOOD		FOOD
-한상차림	FOOD		FOOD
-파스타	FOOD		FOOD
-피자	FOOD		FOOD
-햄버거	FOOD		FOOD
-치킨	FOOD		FOOD
-스테이크	FOOD		FOOD
-초밥	FOOD		FOOD
-회	FOOD		FOOD
-돈가스	FOOD		FOOD
-카레	FOOD		FOOD
-볶음밥	FOOD		FOOD
-샐러드	FOOD		FOOD
-샌드위치	FOOD		FOOD
-토스트	FOOD		FOOD
-핫도그	FOOD		FOOD
-타코	FOOD		FOOD
-감자튀김	FOOD		FOOD
-계란 요리	FOOD		FOOD
-시리얼	FOOD		FOOD
-음식	FOOD		FOOD
-빵	FOOD		FOOD
-크루아상	FOOD		FOOD
-베이글	FOOD		FOOD
-케이크	FOOD		FOOD
-생일 케이크	FOOD		FOOD
-쿠키	FOOD		FOOD
-도넛	FOOD		FOOD
-마카롱	FOOD		FOOD
-와플	FOOD		FOOD
-아이스크림	FOOD		FOOD
-빙수	FOOD		FOOD
-초콜릿	FOOD		FOOD
-사탕·젤리	FOOD		FOOD
-과자	FOOD		FOOD
-팝콘	FOOD		FOOD
-디저트	FOOD		FOOD
-과일	FOOD		FOOD
-사과	FOOD		FOOD
-바나나	FOOD		FOOD
-딸기	FOOD		FOOD
-수박	FOOD		FOOD
-포도	FOOD		FOOD
-귤·오렌지	FOOD		FOOD
-복숭아	FOOD		FOOD
-배 (과일)	FOOD		FOOD
-감	FOOD		FOOD
-레몬	FOOD		FOOD
-키위	FOOD		FOOD
-망고	FOOD		FOOD
-파인애플	FOOD		FOOD
-체리	FOOD		FOOD
-블루베리	FOOD		FOOD
-멜론	FOOD		FOOD
-아보카도	FOOD		FOOD
-토마토	FOOD		FOOD
-채소	FOOD		FOOD
-당근	FOOD		FOOD
-감자·고구마	FOOD		FOOD
-옥수수	FOOD		FOOD
-브로콜리	FOOD		FOOD
-고추	FOOD		FOOD
-양배추·배추	FOOD		FOOD
-커피	FOOD		FOOD
-차 (음료)	FOOD		FOOD
-버블티	FOOD		FOOD
-주스	FOOD		FOOD
-우유	FOOD		FOOD
-탄산음료	FOOD		FOOD
-맥주	FOOD		FOOD
-와인	FOOD		FOOD
-소주	FOOD		FOOD
-칵테일	FOOD		FOOD
-캔 음료	THING		
-물병	THING		
-꽃	PLANT		FLOWER
-장미	PLANT		FLOWER
-튤립	PLANT		FLOWER
-해바라기	PLANT		FLOWER
-벚꽃	PLANT		FLOWER
-국화	PLANT		FLOWER
-백합	PLANT		FLOWER
-연꽃	PLANT		FLOWER
-데이지	PLANT		FLOWER
-라벤더	PLANT		FLOWER
-수국	PLANT		FLOWER
-진달래·철쭉	PLANT		FLOWER
-개나리	PLANT		FLOWER
-코스모스	PLANT		FLOWER
-동백꽃	PLANT		FLOWER
-매화	PLANT		FLOWER
-목련	PLANT		FLOWER
-무궁화	PLANT		FLOWER
-카네이션	PLANT		FLOWER
-난초	PLANT		FLOWER
-민들레	PLANT		FLOWER
-안개꽃	PLANT		FLOWER
-꽃다발	PLANT		FLOWER
-꽃밭	PLANT		FLOWER
-선인장	PLANT		FLOWER
-다육식물	PLANT		FLOWER
-화분	PLANT		FLOWER
-나무	PLANT		LANDSCAPE
-소나무	PLANT		LANDSCAPE
-단풍	PLANT		LANDSCAPE
-은행나무	PLANT		LANDSCAPE
-대나무	PLANT		LANDSCAPE
-야자수	PLANT		BEACH
-잔디	PLANT	bg	LANDSCAPE
-이끼	PLANT		FLOWER
-버섯	PLANT		FLOWER
-나뭇잎	PLANT		FLOWER
-낙엽	PLANT		LANDSCAPE
-갈대·억새	PLANT		LANDSCAPE
-열매	PLANT		FLOWER
-자동차	VEHICLE		CITY
-스포츠카	VEHICLE		CITY
-SUV	VEHICLE		CITY
-트럭	VEHICLE		CITY
-버스	VEHICLE		CITY
-택시	VEHICLE		CITY
-경찰차·구급차	VEHICLE		CITY
-오토바이	VEHICLE		CITY
-자전거	VEHICLE		CITY
-전동킥보드	VEHICLE		CITY
-기차	VEHICLE		CITY
-지하철	VEHICLE		CITY
-트램	VEHICLE		CITY
-비행기	VEHICLE		LANDSCAPE
-헬리콥터	VEHICLE		LANDSCAPE
-드론	VEHICLE		
-배	VEHICLE		BEACH
-요트	VEHICLE		BEACH
-카약	VEHICLE		BEACH
-유모차	VEHICLE		
-휠체어	VEHICLE		
-스케이트보드	VEHICLE		
-열기구	VEHICLE		LANDSCAPE
-굴착기·트랙터	VEHICLE		
-캠핑카	VEHICLE		LANDSCAPE
-건물	BUILDING		CITY
-고층 빌딩	BUILDING		CITY
-아파트	BUILDING		CITY
-집	BUILDING		CITY
-한옥	BUILDING		CITY
-궁궐	BUILDING		CITY
-절	BUILDING		CITY
-탑	BUILDING		CITY
-성당·교회	BUILDING		CITY
-성	BUILDING		CITY
-타워	BUILDING		CITY
-다리	BUILDING		CITY
-등대	BUILDING		BEACH
-분수	BUILDING		CITY
-동상	BUILDING		CITY
-시계탑	BUILDING		CITY
-대관람차	BUILDING		CITY
-놀이기구	BUILDING		CITY
-가게	BUILDING		CITY
-간판	BUILDING	doc	CITY
-가로등	BUILDING		CITY
-신호등	BUILDING		CITY
-표지판	BUILDING	doc	CITY
-벤치	BUILDING		CITY
-정자	BUILDING		LANDSCAPE
-성벽	BUILDING		CITY
-대문	BUILDING		CITY
-터널	BUILDING		CITY
-계단	BUILDING	bg	CITY
-에스컬레이터	BUILDING		CITY
-지붕	BUILDING	bg	CITY
-모니터	THING	screen	INDOOR
-TV	THING	screen	INDOOR
-컴퓨터 본체	THING		INDOOR
-노트북	THING	screen	INDOOR
-키보드	THING		INDOOR
-마우스	THING		INDOOR
-마우스패드	THING	bg	INDOOR
-스피커	THING		INDOOR
-헤드폰	THING		INDOOR
-이어폰	THING		INDOOR
-마이크	THING		INDOOR
-마이크 거치대	THING		INDOOR
-웹캠	THING		INDOOR
-스마트폰	THING	screen	INDOOR
-태블릿	THING	screen	INDOOR
-스마트워치	THING		INDOOR
-카메라	THING		INDOOR
-카메라 렌즈	THING		INDOOR
-삼각대	THING		INDOOR
-게임기	THING		INDOOR
-게임 패드	THING		INDOOR
-리모컨	THING		INDOOR
-충전기·케이블	THING		INDOOR
-멀티탭	THING		INDOOR
-공유기	THING		INDOOR
-프린터	THING		INDOOR
-빔프로젝터	THING		INDOOR
-오디오	THING		INDOOR
-턴테이블	THING		INDOOR
-라디오	THING		INDOOR
-VR 헤드셋	THING		INDOOR
-계산기	THING		INDOOR
-선풍기	THING		INDOOR
-에어컨	THING		INDOOR
-히터	THING		INDOOR
-가습기	THING		INDOOR
-공기청정기	THING		INDOOR
-냉장고	THING		INDOOR
-세탁기	THING		INDOOR
-전자레인지	THING		INDOOR
-오븐·에어프라이어	THING		INDOOR
-밥솥	THING		INDOOR
-커피머신	THING		INDOOR
-토스터	THING		INDOOR
-믹서기	THING		INDOOR
-전기포트	THING		INDOOR
-청소기	THING		INDOOR
-다리미	THING		INDOOR
-드라이기	THING		INDOOR
-시계	THING		INDOOR
-손목시계	THING		INDOOR
-조명	THING		INDOOR
-스탠드 조명	THING		INDOOR
-LED 조명	THING		INDOOR
-손전등	THING		INDOOR
-의자	THING		INDOOR
-소파	THING		INDOOR
-책상	THING	bg	INDOOR
-식탁	THING	bg	INDOOR
-침대	THING		INDOOR
-베개·이불	THING		INDOOR
-쿠션	THING		INDOOR
-옷장	THING		INDOOR
-서랍장	THING		INDOOR
-책장	THING		INDOOR
-선반	THING		INDOOR
-거울	THING		INDOOR
-커튼	THING	bg	INDOOR
-카펫	THING	bg	INDOOR
-행거	THING		INDOOR
-화장대	THING		INDOOR
-변기	THING		INDOOR
-세면대	THING		INDOOR
-욕조	THING		INDOOR
-수건	THING		INDOOR
-싱크대	THING		INDOOR
-액자	THING		INDOOR
-그림	THING		INDOOR
-포스터	THING	doc	INDOOR
-달력	THING	doc	INDOOR
-화이트보드	THING	doc	DOCUMENT
-벽	THING	bg	INDOOR
-바닥	THING	bg	INDOOR
-천장	THING	bg	INDOOR
-창문	THING	bg	INDOOR
-문	THING	bg	INDOOR
-컵	THING		INDOOR
-유리잔	THING		INDOOR
-텀블러	THING		INDOOR
-그릇·접시	THING		INDOOR
-수저	THING		INDOOR
-냄비·프라이팬	THING		INDOOR
-주전자	THING		INDOOR
-도마·칼	THING		INDOOR
-가위	THING		INDOOR
-펜·연필	THING		INDOOR
-공책	THING	doc	INDOOR
-책	THING	doc	INDOOR
-잡지·신문	THING	doc	DOCUMENT
-상자	THING		INDOOR
-쇼핑백	THING		INDOOR
-가방	THING		INDOOR
-지갑	THING		INDOOR
-우산	THING		
-모자	THING		
-안경	THING		INDOOR
-신발	THING		
-슬리퍼	THING		INDOOR
-양말	THING		INDOOR
-옷	THING		
-바지·치마	THING		
-원피스	THING		
-넥타이	THING		
-목도리·장갑	THING		SNOW
-반지	THING		INDOOR
-목걸이	THING		INDOOR
-귀걸이	THING		INDOOR
-팔찌	THING		INDOOR
-화장품	THING		INDOOR
-립스틱	THING		INDOOR
-향수	THING		INDOOR
-칫솔·치약	THING		INDOOR
-비누·샴푸	THING		INDOOR
-휴지	THING		INDOOR
-쓰레기통	THING		INDOOR
-청소도구	THING		INDOOR
-열쇠	THING		INDOOR
-마스크	THING		
-약	THING		INDOOR
-지폐·동전	THING		INDOOR
-신용카드	THING		INDOOR
-꽃병	THING		INDOOR
-양초	THING		INDOOR
-디퓨저	THING		INDOOR
-풍선	THING		
-선물 상자	THING		INDOOR
-크리스마스 트리	THING		INDOOR
-트로피·메달	THING		INDOOR
-깃발	THING		
-인형	THING		INDOOR
-피규어	THING		INDOOR
-장난감	THING		INDOOR
-레고	THING		INDOOR
-보드게임	THING		INDOOR
-공	THING		
-테니스 라켓	THING		
-골프채	THING		
-야구 글러브	THING		
-아령	THING		INDOOR
-요가매트	THING		INDOOR
-헬멧	THING		
-스키·스노보드	THING		SNOW
-서핑보드	THING		BEACH
-텐트	THING		LANDSCAPE
-캠핑 의자	THING		LANDSCAPE
-낚싯대	THING		BEACH
-기타	THING		INDOOR
-피아노	THING		INDOOR
-전자 건반	THING		INDOOR
-바이올린	THING		INDOOR
-드럼	THING		INDOOR
-우쿨렐레	THING		INDOOR
-관악기	THING		INDOOR
-문서	THING	doc	DOCUMENT
-영수증	THING	doc	DOCUMENT
-메뉴판	THING	doc	DOCUMENT
-명함	THING	doc	DOCUMENT
-지도	THING	doc	DOCUMENT
-컴퓨터 화면	THING	screen,doc	DOCUMENT
-하늘	SCENE	bg	LANDSCAPE
-구름	SCENE	bg	LANDSCAPE
-노을	SCENE	bg	SUNSET
-밤하늘	SCENE	bg	NIGHT
-달	SCENE		NIGHT
-바다	SCENE	bg	BEACH
-해변	SCENE	bg	BEACH
-산	SCENE	bg	LANDSCAPE
-강·호수	SCENE	bg	LANDSCAPE
-폭포	SCENE		LANDSCAPE
-숲	SCENE	bg	LANDSCAPE
-들판	SCENE	bg	LANDSCAPE
-사막	SCENE	bg	LANDSCAPE
-눈 풍경	SCENE	bg	SNOW
-비 오는 날	SCENE	bg	
-안개	SCENE	bg	LANDSCAPE
-도시 풍경	SCENE	bg	CITY
-야경	SCENE	bg	NIGHT
-거리	SCENE	bg	CITY
-골목길	SCENE	bg	CITY
-횡단보도	SCENE	bg	CITY
-공원	SCENE	bg	LANDSCAPE
-놀이터	SCENE	bg	CITY
-운동장·경기장	SCENE	bg	CITY
-수영장	SCENE	bg	BEACH
-무대·공연장	SCENE	bg	NIGHT
-방	SCENE	bg	INDOOR
-거실	SCENE	bg	INDOOR
-부엌	SCENE	bg	INDOOR
-욕실	SCENE	bg	INDOOR
-사무실	SCENE	bg	INDOOR
-책상 위	SCENE	bg	INDOOR
-교실·도서관	SCENE	bg	INDOOR
-카페	SCENE	bg	INDOOR
-식당	SCENE	bg	INDOOR
-가게 안	SCENE	bg	INDOOR
-시장	SCENE	bg	CITY
-역·공항	SCENE	bg	CITY
-주차장	SCENE	bg	CITY
-캠핑장	SCENE	bg	LANDSCAPE
+사람	PERSON		PORTRAIT	4	
+아기	PERSON		PORTRAIT	3	사람
+아이	PERSON		PORTRAIT	4	사람
+사람들	PERSON	group	GROUP	3	사람
+커플	PERSON	hide	PORTRAIT	3	사람들
+얼굴	PERSON		PORTRAIT	3	사람
+셀카	PERSON	place	PORTRAIT	2	사람
+손	PERSON			3	사람
+발	PERSON			3	사람
+어르신	PERSON	hide	PORTRAIT	4	사람
+학생	PERSON	hide	PORTRAIT	2	사람
+운동하는 사람	PERSON		PORTRAIT	4	사람
+공연하는 사람	PERSON		PORTRAIT	3	사람
+신랑·신부	PERSON		PORTRAIT	3	사람
+산타클로스	PERSON		PORTRAIT	2	사람
+강아지	ANIMAL		PET	3	동물
+고양이	ANIMAL		PET	3	동물
+새	ANIMAL		PET	2	동물
+비둘기	ANIMAL		PET	2	새
+참새	ANIMAL		PET	1	새
+까치	ANIMAL		PET	1	새
+까마귀	ANIMAL		PET	2	새
+오리	ANIMAL		PET	2	새
+거위	ANIMAL		PET	1	새
+백조	ANIMAL		PET	1	새
+닭	ANIMAL		PET	3	새
+병아리	ANIMAL		PET	2	새
+칠면조	ANIMAL		PET	2	새
+꿩	ANIMAL		PET	1	새
+타조	ANIMAL		PET	2	새
+갈매기	ANIMAL		PET	1	새
+독수리	ANIMAL		PET	4	새
+부엉이	ANIMAL		PET	1	새
+앵무새	ANIMAL		PET	3	새
+딱따구리	ANIMAL		PET	1	새
+두루미·왜가리	ANIMAL		PET	4	새
+공작	ANIMAL		PET	1	새
+펭귄	ANIMAL		PET	1	새
+홍학	ANIMAL		PET	1	새
+물고기	ANIMAL		PET	2	바다 동물
+금붕어	ANIMAL		PET	1	물고기
+비단잉어	ANIMAL		PET	2	물고기
+열대어	ANIMAL		PET	3	물고기
+가오리	ANIMAL		PET	2	물고기
+해마	ANIMAL		PET	1	바다 동물
+거북이	ANIMAL		PET	2	동물
+바다거북	ANIMAL		PET	2	거북이
+토끼	ANIMAL		PET	2	동물
+햄스터	ANIMAL		PET	2	동물
+다람쥐	ANIMAL		PET	2	동물
+쥐	ANIMAL		PET	2	동물
+말	ANIMAL		PET	2	동물
+당나귀	ANIMAL		PET	2	동물
+소	ANIMAL		PET	3	동물
+들소	ANIMAL		PET	3	동물
+돼지	ANIMAL		PET	1	동물
+양	ANIMAL		PET	2	동물
+염소	ANIMAL		PET	1	동물
+사슴	ANIMAL		PET	1	동물
+영양	ANIMAL		PET	3	동물
+알파카	ANIMAL		PET	2	동물
+곰	ANIMAL		PET	2	동물
+북극곰	ANIMAL		PET	1	곰
+판다	ANIMAL		PET	2	동물
+레서판다	ANIMAL		PET	1	동물
+호랑이	ANIMAL		PET	1	동물
+사자	ANIMAL		PET	1	동물
+표범·치타	ANIMAL		PET	3	동물
+늑대	ANIMAL		PET	2	동물
+코끼리	ANIMAL		PET	1	동물
+기린	ANIMAL		PET	1	동물
+얼룩말	ANIMAL		PET	1	동물
+하마	ANIMAL		PET	1	동물
+코뿔소	ANIMAL		PET	1	동물
+원숭이	ANIMAL		PET	4	동물
+여우	ANIMAL		PET	1	동물
+너구리	ANIMAL		PET	2	동물
+족제비·페럿	ANIMAL		PET	3	동물
+미어캣	ANIMAL		PET	2	동물
+카피바라	ANIMAL		PET	1	동물
+나무늘보	ANIMAL		PET	1	동물
+고슴도치	ANIMAL		PET	2	동물
+박쥐	ANIMAL		PET	2	동물
+수달	ANIMAL		PET	1	동물
+물개	ANIMAL		PET	3	바다 동물
+돌고래	ANIMAL		PET	1	바다 동물
+고래	ANIMAL		PET	1	바다 동물
+상어	ANIMAL		PET	1	바다 동물
+해파리	ANIMAL		PET	1	바다 동물
+문어·오징어	ANIMAL		PET	2	바다 동물
+게	ANIMAL		PET	1	바다 동물
+새우	ANIMAL		PET	2	바다 동물
+바닷가재	ANIMAL		PET	2	바다 동물
+불가사리	ANIMAL		PET	1	바다 동물
+조개·소라	ANIMAL		PET	4	바다 동물
+산호	ANIMAL		PET	3	바다 동물
+나비	ANIMAL		PET	2	곤충
+애벌레	ANIMAL		PET	3	곤충
+벌	ANIMAL		PET	3	곤충
+잠자리	ANIMAL		PET	1	곤충
+무당벌레	ANIMAL		PET	1	곤충
+메뚜기	ANIMAL		PET	3	곤충
+사마귀 (곤충)	ANIMAL		PET	1	곤충
+딱정벌레	ANIMAL		PET	3	곤충
+파리·모기	ANIMAL		PET	3	곤충
+개미	ANIMAL		PET	1	곤충
+거미	ANIMAL		PET	2	곤충
+전갈	ANIMAL		PET	1	곤충
+달팽이	ANIMAL		PET	2	동물
+개구리	ANIMAL		PET	2	동물
+뱀	ANIMAL		PET	1	동물
+도마뱀	ANIMAL		PET	4	동물
+악어	ANIMAL		PET	2	동물
+공룡	ANIMAL		OBJECT	3	동물
+곤충	ANIMAL		PET	2	동물
+매미	ANIMAL		PET	1	곤충
+낙타	ANIMAL		PET	1	동물
+캥거루	ANIMAL		PET	2	동물
+코알라	ANIMAL		PET	1	동물
+밥	FOOD		FOOD	2	밥 요리
+김밥	FOOD		FOOD	3	밥 요리
+주먹밥	FOOD		FOOD	3	밥 요리
+비빔밥	FOOD		FOOD	2	밥 요리
+떡볶이	FOOD		FOOD	2	음식
+라면	FOOD		FOOD	4	면 요리
+컵라면	FOOD		FOOD	2	라면
+짜장면	FOOD		FOOD	2	면 요리
+짬뽕	FOOD		FOOD	2	면 요리
+냉면	FOOD		FOOD	2	면 요리
+국수	FOOD		FOOD	4	면 요리
+쌀국수	FOOD		FOOD	2	면 요리
+볶음면	FOOD		FOOD	4	면 요리
+잡채	FOOD		FOOD	2	면 요리
+김치	FOOD		FOOD	1	반찬
+김치찌개	FOOD		FOOD	2	국물 요리
+된장찌개	FOOD		FOOD	2	국물 요리
+부대찌개	FOOD		FOOD	2	국물 요리
+순두부찌개	FOOD		FOOD	2	국물 요리
+국·탕	FOOD		FOOD	3	국물 요리
+전골·샤부샤부	FOOD		FOOD	4	국물 요리
+수프	FOOD		FOOD	3	국물 요리
+삼계탕	FOOD		FOOD	2	국물 요리
+떡국	FOOD		FOOD	2	국물 요리
+미역국	FOOD		FOOD	2	국물 요리
+삼겹살	FOOD		FOOD	3	고기 요리
+불고기	FOOD		FOOD	2	고기 요리
+제육볶음	FOOD		FOOD	2	고기 요리
+닭갈비	FOOD		FOOD	2	고기 요리
+갈비	FOOD		FOOD	3	고기 요리
+족발·보쌈	FOOD		FOOD	3	고기 요리
+육회	FOOD		FOOD	2	고기 요리
+순대	FOOD		FOOD	2	음식
+어묵	FOOD		FOOD	3	음식
+만두	FOOD		FOOD	4	음식
+전	FOOD		FOOD	3	음식
+떡	FOOD		FOOD	3	디저트
+호떡·붕어빵	FOOD		FOOD	3	디저트
+한과·약과	FOOD		FOOD	3	디저트
+반찬	FOOD		FOOD	2	음식
+김	FOOD		FOOD	3	반찬
+두부	FOOD		FOOD	2	반찬
+도시락	FOOD		FOOD	2	음식
+한상차림	FOOD		FOOD	2	음식
+파스타	FOOD		FOOD	4	면 요리
+리소토	FOOD		FOOD	2	밥 요리
+피자	FOOD		FOOD	2	음식
+햄버거	FOOD		FOOD	3	음식
+치킨	FOOD		FOOD	3	고기 요리
+통닭·칠면조 구이	FOOD		FOOD	3	고기 요리
+스테이크	FOOD		FOOD	2	고기 요리
+꼬치구이	FOOD		FOOD	4	고기 요리
+소시지	FOOD		FOOD	2	고기 요리
+햄·베이컨	FOOD		FOOD	2	고기 요리
+생고기	FOOD		FOOD	3	고기 요리
+탕수육	FOOD		FOOD	2	고기 요리
+마파두부·중식 볶음	FOOD		FOOD	2	음식
+초밥	FOOD		FOOD	3	음식
+회	FOOD		FOOD	2	음식
+생선 요리	FOOD		FOOD	3	음식
+해산물 요리	FOOD		FOOD	5	음식
+튀김	FOOD		FOOD	3	음식
+돈가스	FOOD		FOOD	2	고기 요리
+덮밥	FOOD		FOOD	2	밥 요리
+카레	FOOD		FOOD	2	밥 요리
+볶음밥	FOOD		FOOD	2	밥 요리
+타코야키	FOOD		FOOD	2	음식
+샐러드	FOOD		FOOD	2	음식
+샌드위치	FOOD		FOOD	3	음식
+토스트	FOOD		FOOD	2	빵
+핫도그	FOOD		FOOD	2	음식
+타코	FOOD		FOOD	3	음식
+감자튀김	FOOD		FOOD	2	음식
+계란 요리	FOOD		FOOD	5	음식
+달걀	FOOD		FOOD	3	음식
+치즈	FOOD		FOOD	3	음식
+요거트	FOOD		FOOD	2	디저트
+잼·꿀	FOOD		FOOD	3	음식
+시리얼	FOOD		FOOD	3	음식
+견과류	FOOD		FOOD	4	음식
+콩·곡물	FOOD		FOOD	4	음식
+소스	FOOD		FOOD	4	음식
+음식	FOOD		FOOD	3	
+빵	FOOD		FOOD	4	음식
+식빵	FOOD		FOOD	2	빵
+바게트	FOOD		FOOD	2	빵
+크루아상	FOOD		FOOD	2	빵
+베이글	FOOD		FOOD	1	빵
+프레첼	FOOD		FOOD	1	빵
+머핀·컵케이크	FOOD		FOOD	2	디저트
+케이크	FOOD		FOOD	3	디저트
+생일 케이크	FOOD		FOOD	1	케이크
+파이·타르트	FOOD		FOOD	4	디저트
+쿠키	FOOD		FOOD	2	디저트
+도넛	FOOD		FOOD	2	디저트
+마카롱	FOOD		FOOD	1	디저트
+와플	FOOD		FOOD	1	디저트
+팬케이크	FOOD		FOOD	3	디저트
+아이스크림	FOOD		FOOD	4	디저트
+빙수	FOOD		FOOD	3	디저트
+푸딩	FOOD		FOOD	3	디저트
+초콜릿	FOOD		FOOD	2	디저트
+사탕·젤리	FOOD		FOOD	3	디저트
+솜사탕	FOOD		FOOD	1	디저트
+과자	FOOD		FOOD	3	음식
+팝콘	FOOD		FOOD	1	과자
+디저트	FOOD		FOOD	2	음식
+과일	FOOD		FOOD	3	음식
+사과	FOOD		FOOD	1	과일
+바나나	FOOD		FOOD	1	과일
+딸기	FOOD		FOOD	2	과일
+라즈베리	FOOD		FOOD	2	과일
+수박	FOOD		FOOD	1	과일
+포도	FOOD		FOOD	1	과일
+귤·오렌지	FOOD		FOOD	3	과일
+자몽	FOOD		FOOD	2	과일
+복숭아	FOOD		FOOD	2	과일
+자두·살구	FOOD		FOOD	2	과일
+배 (과일)	FOOD		FOOD	2	과일
+감	FOOD		FOOD	1	과일
+무화과	FOOD		FOOD	2	과일
+석류	FOOD		FOOD	1	과일
+레몬	FOOD		FOOD	2	과일
+키위	FOOD		FOOD	1	과일
+망고	FOOD		FOOD	1	과일
+파인애플	FOOD		FOOD	1	과일
+코코넛	FOOD		FOOD	1	과일
+체리	FOOD		FOOD	1	과일
+블루베리	FOOD		FOOD	1	과일
+멜론	FOOD		FOOD	3	과일
+참외	FOOD		FOOD	2	과일
+용과	FOOD		FOOD	2	과일
+아보카도	FOOD		FOOD	1	과일
+토마토	FOOD		FOOD	2	채소
+채소	FOOD		FOOD	2	음식
+당근	FOOD		FOOD	1	채소
+오이	FOOD		FOOD	1	채소
+애호박	FOOD		FOOD	2	채소
+호박	FOOD		FOOD	2	채소
+가지	FOOD		FOOD	2	채소
+감자·고구마	FOOD		FOOD	2	채소
+양파	FOOD		FOOD	2	채소
+대파	FOOD		FOOD	3	채소
+마늘	FOOD		FOOD	2	채소
+무	FOOD		FOOD	3	채소
+옥수수	FOOD		FOOD	2	채소
+브로콜리	FOOD		FOOD	2	채소
+고추	FOOD		FOOD	2	채소
+파프리카	FOOD		FOOD	2	채소
+아스파라거스	FOOD		FOOD	1	채소
+양배추·배추	FOOD		FOOD	2	채소
+상추·잎채소	FOOD		FOOD	3	채소
+아티초크	FOOD		FOOD	1	채소
+커피	FOOD		FOOD	4	음료
+차 (음료)	FOOD		FOOD	3	음료
+말차	FOOD		FOOD	2	음료
+버블티	FOOD		FOOD	2	음료
+주스	FOOD		FOOD	4	음료
+밀크셰이크	FOOD		FOOD	2	음료
+우유	FOOD		FOOD	3	음료
+탄산음료	FOOD		FOOD	3	음료
+맥주	FOOD		FOOD	3	술
+와인	FOOD		FOOD	3	술
+샴페인	FOOD		FOOD	3	술
+소주	FOOD		FOOD	2	술
+막걸리	FOOD		FOOD	2	술
+위스키	FOOD		FOOD	4	술
+칵테일	FOOD		FOOD	2	술
+캔 음료	THING			4	음료
+물병	THING			3	병
+물	FOOD			2	음료
+꽃	PLANT		FLOWER	3	식물
+장미	PLANT		FLOWER	2	꽃
+튤립	PLANT		FLOWER	2	꽃
+해바라기	PLANT		FLOWER	1	꽃
+벚꽃	PLANT		FLOWER	2	꽃
+국화	PLANT		FLOWER	1	꽃
+백합	PLANT		FLOWER	1	꽃
+연꽃	PLANT		FLOWER	2	꽃
+데이지	PLANT		FLOWER	1	꽃
+라벤더	PLANT		FLOWER	1	꽃
+수국	PLANT		FLOWER	1	꽃
+수선화	PLANT		FLOWER	2	꽃
+양귀비	PLANT		FLOWER	2	꽃
+붓꽃	PLANT		FLOWER	1	꽃
+팬지·제비꽃	PLANT		FLOWER	2	꽃
+나팔꽃	PLANT		FLOWER	2	꽃
+메리골드	PLANT		FLOWER	1	꽃
+작약·모란	PLANT		FLOWER	1	꽃
+유채꽃	PLANT		FLOWER	2	꽃
+라일락	PLANT		FLOWER	1	꽃
+등나무꽃	PLANT		FLOWER	1	꽃
+진달래·철쭉	PLANT		FLOWER	2	꽃
+개나리	PLANT		FLOWER	2	꽃
+코스모스	PLANT		FLOWER	1	꽃
+동백꽃	PLANT		FLOWER	1	꽃
+매화	PLANT		FLOWER	2	꽃
+목련	PLANT		FLOWER	1	꽃
+무궁화	PLANT		FLOWER	2	꽃
+카네이션	PLANT		FLOWER	1	꽃
+난초	PLANT		FLOWER	1	꽃
+민들레	PLANT		FLOWER	1	꽃
+안개꽃	PLANT		FLOWER	1	꽃
+꽃다발	PLANT		FLOWER	2	꽃
+꽃밭	PLANT		FLOWER	3	꽃
+리스·화환	PLANT		FLOWER	3	장식품
+선인장	PLANT		FLOWER	1	식물
+다육식물	PLANT		FLOWER	1	식물
+화분	PLANT		FLOWER	4	식물
+몬스테라	PLANT		FLOWER	2	식물
+허브	PLANT		FLOWER	4	식물
+고사리	PLANT		FLOWER	1	식물
+담쟁이덩굴	PLANT		FLOWER	2	식물
+클로버	PLANT		FLOWER	2	식물
+분재	PLANT		FLOWER	1	식물
+나무	PLANT		LANDSCAPE	2	식물
+소나무	PLANT		LANDSCAPE	2	나무
+버드나무	PLANT		LANDSCAPE	2	나무
+단풍	PLANT		LANDSCAPE	3	나무
+은행나무	PLANT		LANDSCAPE	2	나무
+대나무	PLANT		LANDSCAPE	2	식물
+야자수	PLANT		BEACH	1	나무
+나뭇가지	PLANT		LANDSCAPE	3	나무
+통나무·장작	PLANT		LANDSCAPE	4	나무
+잔디	PLANT	bg	LANDSCAPE	2	식물
+이끼	PLANT		FLOWER	1	식물
+버섯	PLANT		FLOWER	2	식물
+나뭇잎	PLANT		FLOWER	3	식물
+낙엽	PLANT		LANDSCAPE	1	나뭇잎
+갈대·억새	PLANT		LANDSCAPE	3	식물
+벼·밀	PLANT		LANDSCAPE	3	식물
+열매	PLANT		FLOWER	2	식물
+솔방울·도토리	PLANT		FLOWER	3	식물
+자동차	VEHICLE		CITY	3	탈것
+스포츠카	VEHICLE		CITY	2	자동차
+클래식카	VEHICLE		CITY	2	자동차
+리무진	VEHICLE		CITY	1	자동차
+SUV	VEHICLE		CITY	2	자동차
+승합차	VEHICLE		CITY	3	자동차
+트럭	VEHICLE		CITY	3	자동차
+버스	VEHICLE		CITY	2	자동차
+택시	VEHICLE		CITY	2	자동차
+경찰차·구급차	VEHICLE		CITY	3	자동차
+오토바이	VEHICLE		CITY	3	탈것
+자전거	VEHICLE		CITY	2	탈것
+세발자전거	VEHICLE			2	자전거
+전동킥보드	VEHICLE		CITY	3	탈것
+기차	VEHICLE		CITY	3	탈것
+증기 기관차	VEHICLE		CITY	1	기차
+지하철	VEHICLE		CITY	2	기차
+트램	VEHICLE		CITY	2	기차
+비행기	VEHICLE		LANDSCAPE	3	탈것
+전투기	VEHICLE		LANDSCAPE	2	비행기
+헬리콥터	VEHICLE		LANDSCAPE	1	탈것
+드론	VEHICLE			2	탈것
+로켓	VEHICLE			3	탈것
+배	VEHICLE		BEACH	3	탈것
+유람선	VEHICLE		BEACH	1	배
+요트	VEHICLE		BEACH	2	배
+카약	VEHICLE		BEACH	3	배
+제트스키	VEHICLE		BEACH	2	탈것
+잠수함	VEHICLE		BEACH	1	배
+유모차	VEHICLE			2	탈것
+휠체어	VEHICLE			1	탈것
+스케이트보드	VEHICLE			2	탈것
+열기구	VEHICLE		LANDSCAPE	1	탈것
+패러글라이딩	VEHICLE		LANDSCAPE	2	탈것
+케이블카	VEHICLE		LANDSCAPE	3	탈것
+마차·수레	VEHICLE		CITY	3	탈것
+굴착기·트랙터	VEHICLE			4	탈것
+탱크	VEHICLE			2	탈것
+스노모빌	VEHICLE		SNOW	2	탈것
+골프 카트	VEHICLE			1	탈것
+캠핑카	VEHICLE		LANDSCAPE	3	자동차
+바퀴·타이어	THING			3	물건
+자동차 핸들	THING			2	물건
+번호판	THING	doc		2	물건
+건물	BUILDING		CITY	2	
+고층 빌딩	BUILDING		CITY	2	건물
+아파트	BUILDING		CITY	2	건물
+집	BUILDING		CITY	2	건물
+오두막	BUILDING		LANDSCAPE	4	집
+헛간·농장	BUILDING		LANDSCAPE	3	건물
+한옥	BUILDING		CITY	2	건물
+궁궐	BUILDING		CITY	3	건물
+절	BUILDING		CITY	2	건물
+탑	BUILDING		CITY	2	건물
+성당·교회	BUILDING		CITY	2	건물
+사원·모스크	BUILDING		CITY	3	건물
+유적	BUILDING		LANDSCAPE	3	건물
+성	BUILDING		CITY	2	건물
+타워	BUILDING		CITY	3	건물
+다리	BUILDING		CITY	1	거리 시설물
+등대	BUILDING		BEACH	1	건물
+풍차	BUILDING		LANDSCAPE	2	거리 시설물
+분수	BUILDING		CITY	1	거리 시설물
+동상	BUILDING		CITY	5	장식품
+불상	BUILDING		CITY	1	동상
+시계탑	BUILDING		CITY	1	건물
+대관람차	BUILDING		CITY	1	놀이기구
+놀이기구	BUILDING		CITY	3	거리 시설물
+그네·미끄럼틀	BUILDING		CITY	3	놀이기구
+가게	BUILDING		CITY	4	건물
+노점·푸드트럭	BUILDING		CITY	4	가게
+간판	BUILDING	doc	CITY	3	거리 시설물
+광고판	BUILDING	doc	CITY	4	거리 시설물
+현수막	THING	doc	CITY	2	거리 시설물
+가로등	BUILDING		CITY	2	거리 시설물
+전봇대	BUILDING		CITY	3	거리 시설물
+신호등	BUILDING		CITY	1	거리 시설물
+표지판	BUILDING	doc	CITY	4	거리 시설물
+버스 정류장	BUILDING		CITY	2	거리 시설물
+공중전화	BUILDING		CITY	2	거리 시설물
+우체통	BUILDING		CITY	2	거리 시설물
+소화전	BUILDING		CITY	1	거리 시설물
+소화기	THING		INDOOR	1	물건
+자판기	BUILDING		CITY	1	거리 시설물
+안전콘	THING		CITY	2	거리 시설물
+벤치	BUILDING		CITY	2	거리 시설물
+정자	BUILDING		LANDSCAPE	2	건물
+성벽	BUILDING		CITY	2	건물
+울타리	BUILDING	bg	CITY	3	거리 시설물
+대문	BUILDING		CITY	4	건물
+기둥	BUILDING	bg	CITY	2	건물
+터널	BUILDING		CITY	1	거리 시설물
+계단	BUILDING	bg	CITY	2	거리 시설물
+에스컬레이터	BUILDING		CITY	2	거리 시설물
+지붕	BUILDING	bg	CITY	3	건물
+현관·발코니	BUILDING	bg	CITY	3	건물
+비석·무덤	BUILDING		LANDSCAPE	3	거리 시설물
+돌하르방·장승	BUILDING		LANDSCAPE	2	동상
+기찻길	SCENE		LANDSCAPE	2	
+돌·바위	SCENE		LANDSCAPE	4	
+모니터	THING	screen	INDOOR	4	화면
+TV	THING	screen	INDOOR	3	화면
+컴퓨터 본체	THING		INDOOR	4	전자제품
+노트북	THING	screen	INDOOR	3	전자제품
+키보드	THING		INDOOR	3	전자제품
+마우스	THING		INDOOR	2	전자제품
+마우스패드	THING	bg	INDOOR	2	물건
+스피커	THING		INDOOR	4	전자제품
+헤드폰	THING		INDOOR	3	전자제품
+이어폰	THING		INDOOR	3	전자제품
+마이크	THING		INDOOR	2	전자제품
+마이크 거치대	THING		INDOOR	3	전자제품
+웹캠	THING		INDOOR	2	전자제품
+스마트폰	THING	screen	INDOOR	3	전자제품
+휴대폰 케이스	THING		INDOOR	2	물건
+전화기	THING		INDOOR	4	전자제품
+태블릿	THING	screen	INDOOR	3	전자제품
+스마트워치	THING		INDOOR	2	전자제품
+카메라	THING		INDOOR	4	전자제품
+카메라 렌즈	THING		INDOOR	1	전자제품
+캠코더	THING		INDOOR	2	전자제품
+CCTV	THING		CITY	2	전자제품
+삼각대	THING		INDOOR	1	물건
+촬영 조명	THING		INDOOR	2	조명
+셀카봉·짐벌	THING		INDOOR	2	물건
+메모리 카드·USB	THING		INDOOR	3	전자제품
+외장하드	THING		INDOOR	3	전자제품
+회로 기판	THING		INDOOR	4	전자제품
+그래픽카드	THING		INDOOR	2	전자제품
+3D 프린터	THING		INDOOR	1	전자제품
+게임기	THING		INDOOR	4	전자제품
+게임 패드	THING		INDOOR	3	전자제품
+오락기·인형뽑기	THING		INDOOR	4	전자제품
+리모컨	THING		INDOOR	1	전자제품
+충전기·케이블	THING		INDOOR	4	전자제품
+건전지	THING		INDOOR	2	전자제품
+멀티탭	THING		INDOOR	3	전자제품
+콘센트·스위치	THING		INDOOR	2	물건
+공유기	THING		INDOOR	2	전자제품
+프린터	THING		INDOOR	4	전자제품
+키오스크	THING	screen	INDOOR	3	전자제품
+빔프로젝터	THING		INDOOR	1	전자제품
+오디오	THING		INDOOR	4	전자제품
+턴테이블	THING		INDOOR	3	전자제품
+라디오	THING		INDOOR	2	전자제품
+CD·카세트	THING		INDOOR	3	물건
+VR 헤드셋	THING		INDOOR	2	전자제품
+계산기	THING		INDOOR	1	전자제품
+로봇	THING		INDOOR	3	물건
+망원경	THING			2	물건
+현미경	THING		INDOOR	1	물건
+선풍기	THING		INDOOR	3	가전제품
+천장 선풍기	THING		INDOOR	1	선풍기
+에어컨	THING		INDOOR	1	가전제품
+히터	THING		INDOOR	2	가전제품
+벽난로	THING		INDOOR	2	물건
+가습기	THING		INDOOR	1	가전제품
+공기청정기	THING		INDOOR	2	가전제품
+냉장고	THING		INDOOR	2	가전제품
+세탁기	THING		INDOOR	2	가전제품
+식기세척기	THING		INDOOR	1	가전제품
+전자레인지	THING		INDOOR	1	가전제품
+오븐·에어프라이어	THING		INDOOR	3	가전제품
+가스레인지·인덕션	THING		INDOOR	3	가전제품
+밥솥	THING		INDOOR	3	가전제품
+커피머신	THING		INDOOR	3	가전제품
+토스터	THING		INDOOR	2	가전제품
+믹서기	THING		INDOOR	3	가전제품
+전기포트	THING		INDOOR	2	가전제품
+정수기	THING		INDOOR	2	가전제품
+청소기	THING		INDOOR	2	가전제품
+다리미	THING		INDOOR	2	가전제품
+재봉틀	THING		INDOOR	1	가전제품
+드라이기	THING		INDOOR	2	가전제품
+저울·체중계	THING		INDOOR	3	물건
+시계	THING		INDOOR	4	물건
+손목시계	THING		INDOOR	2	장신구
+모래시계·타이머	THING		INDOOR	3	시계
+조명	THING		INDOOR	3	물건
+전구	THING		INDOOR	1	조명
+샹들리에	THING		INDOOR	1	조명
+랜턴·등불	THING		NIGHT	3	조명
+스탠드 조명	THING		INDOOR	3	조명
+LED 조명	THING		INDOOR	4	조명
+손전등	THING		INDOOR	2	조명
+의자	THING		INDOOR	4	가구
+스툴	THING		INDOOR	2	의자
+안마의자·리클라이너	THING		INDOOR	3	의자
+소파	THING		INDOOR	3	가구
+책상	THING	bg	INDOOR	3	가구
+식탁	THING	bg	INDOOR	3	가구
+협탁	THING		INDOOR	3	가구
+침대	THING		INDOOR	2	가구
+아기 침대	THING		INDOOR	3	침대
+베개·이불	THING		INDOOR	3	물건
+쿠션	THING		INDOOR	2	물건
+옷장	THING		INDOOR	2	가구
+서랍장	THING		INDOOR	4	가구
+TV장	THING		INDOOR	3	가구
+찬장·수납장	THING		INDOOR	3	가구
+신발장	THING		INDOOR	2	가구
+책장	THING		INDOOR	2	가구
+선반	THING		INDOOR	3	가구
+거울	THING		INDOOR	1	물건
+커튼	THING	bg	INDOOR	3	물건
+카펫	THING	bg	INDOOR	3	물건
+행거	THING		INDOOR	3	물건
+화장대	THING		INDOOR	2	가구
+칸막이·병풍	THING		INDOOR	2	가구
+변기	THING		INDOOR	2	욕실용품
+세면대	THING		INDOOR	2	욕실용품
+수도꼭지	THING		INDOOR	2	물건
+욕조	THING		INDOOR	2	욕실용품
+샤워기	THING		INDOOR	2	욕실용품
+수건	THING		INDOOR	1	욕실용품
+싱크대	THING		INDOOR	3	가구
+액자	THING		INDOOR	2	장식품
+그림	THING		INDOOR	3	장식품
+벽화·그라피티	THING		CITY	3	그림
+포스터	THING	doc	INDOOR	1	인쇄물
+달력	THING	doc	INDOOR	1	인쇄물
+화이트보드	THING	doc	DOCUMENT	3	문구류
+벽	THING	bg	INDOOR	4	물건
+바닥	THING	bg	INDOOR	3	물건
+천장	THING	bg	INDOOR	1	물건
+창문	THING	bg	INDOOR	2	물건
+문	THING	bg	INDOOR	3	물건
+문손잡이·도어락	THING		INDOOR	3	물건
+사다리	THING			2	물건
+해먹	THING		LANDSCAPE	1	물건
+파라솔	THING		BEACH	2	물건
+캣타워	THING		INDOOR	3	물건
+개집·반려동물 방석	THING		INDOOR	3	물건
+새장	THING		INDOOR	2	물건
+새집·둥지	THING		LANDSCAPE	2	물건
+어항	THING		INDOOR	2	물건
+컵	THING		INDOOR	3	컵·잔
+종이컵·테이크아웃 컵	THING		INDOOR	3	컵·잔
+유리잔	THING		INDOOR	2	컵·잔
+텀블러	THING		INDOOR	3	컵·잔
+병	THING		INDOOR	2	물건
+유리병·밀폐 용기	THING		INDOOR	3	주방용품
+항아리	THING		INDOOR	3	장식품
+그릇	THING		INDOOR	3	주방용품
+접시	THING		INDOOR	4	주방용품
+쟁반	THING		INDOOR	2	주방용품
+수저	THING		INDOOR	4	주방용품
+포크·나이프	THING		INDOOR	3	주방용품
+국자·뒤집개	THING		INDOOR	4	주방용품
+냄비	THING		INDOOR	3	주방용품
+프라이팬	THING		INDOOR	3	주방용품
+주전자	THING		INDOOR	2	주방용품
+물주전자	THING		INDOOR	2	주방용품
+도마	THING		INDOOR	2	주방용품
+부엌칼	THING		INDOOR	3	주방용품
+병따개	THING		INDOOR	3	주방용품
+계량컵	THING		INDOOR	3	주방용품
+빨대	THING		INDOOR	2	주방용품
+양념통	THING		INDOOR	3	주방용품
+통조림	THING		INDOOR	2	주방용품
+앞치마	THING		INDOOR	1	옷
+고무장갑	THING		INDOOR	2	물건
+바구니	THING		INDOOR	3	물건
+양동이	THING		INDOOR	2	물건
+나무통	THING			2	물건
+가위	THING		INDOOR	1	문구류
+펜·연필	THING		INDOOR	3	문구류
+색연필·크레용	THING		INDOOR	3	문구류
+붓·물감	THING		INDOOR	4	문구류
+이젤·캔버스	THING		INDOOR	2	문구류
+지우개·자	THING		INDOOR	3	문구류
+필통	THING		INDOOR	2	문구류
+스테이플러	THING		INDOOR	2	문구류
+테이프	THING		INDOOR	2	문구류
+봉투·편지	THING	doc	INDOOR	3	인쇄물
+메모지·스티커	THING	doc	INDOOR	2	문구류
+서류철	THING	doc	INDOOR	3	문구류
+지구본	THING		INDOOR	2	문구류
+공책	THING	doc	INDOOR	3	문구류
+책	THING	doc	INDOOR	3	인쇄물
+잡지·신문	THING	doc	DOCUMENT	3	인쇄물
+상자	THING		INDOOR	3	물건
+쇼핑백	THING		INDOOR	2	가방
+비닐봉지	THING		INDOOR	2	물건
+쇼핑 카트	THING		INDOOR	2	물건
+가방	THING		INDOOR	4	패션 소품
+배낭	THING		INDOOR	2	가방
+핸드백	THING		INDOOR	2	가방
+캐리어	THING		INDOOR	2	가방
+지갑	THING		INDOOR	1	패션 소품
+우산	THING			1	물건
+모자	THING			6	패션 소품
+비니	THING		SNOW	2	모자
+안경	THING		INDOOR	2	패션 소품
+선글라스	THING			1	안경
+고글·물안경	THING			4	운동용품
+신발	THING			2	패션 소품
+운동화	THING			2	신발
+구두·하이힐	THING			2	신발
+부츠	THING			2	신발
+슬리퍼·샌들	THING		INDOOR	4	신발
+양말	THING		INDOOR	1	옷
+옷	THING			3	물건
+티셔츠·셔츠	THING			4	옷
+재킷·코트	THING			3	옷
+정장	THING			3	옷
+한복	THING			3	옷
+수영복	THING		BEACH	3	옷
+유니폼	THING			2	옷
+바지	THING			4	옷
+치마	THING			2	옷
+원피스	THING			2	옷
+넥타이	THING			3	패션 소품
+벨트	THING			2	패션 소품
+목도리	THING		SNOW	1	패션 소품
+장갑	THING		SNOW	2	패션 소품
+반지	THING		INDOOR	2	장신구
+목걸이	THING		INDOOR	2	장신구
+귀걸이	THING		INDOOR	1	장신구
+팔찌	THING		INDOOR	1	장신구
+왕관	THING		INDOOR	2	장신구
+머리핀·리본	THING		INDOOR	4	장신구
+배지	THING		INDOOR	3	장신구
+화장품	THING		INDOOR	4	물건
+립스틱	THING		INDOOR	1	화장품
+매니큐어	THING		INDOOR	1	화장품
+향수	THING		INDOOR	1	화장품
+빗	THING		INDOOR	2	욕실용품
+면도기	THING		INDOOR	2	욕실용품
+칫솔·치약	THING		INDOOR	2	욕실용품
+비누·샴푸	THING		INDOOR	4	욕실용품
+휴지	THING		INDOOR	3	욕실용품
+쓰레기통	THING		INDOOR	2	물건
+청소도구	THING		INDOOR	3	물건
+열쇠	THING		INDOOR	2	물건
+키링	THING		INDOOR	2	물건
+자물쇠	THING			3	물건
+마스크	THING			2	물건
+가면	THING			3	장식품
+약	THING		INDOOR	3	물건
+반창고·붕대	THING		INDOOR	3	물건
+체온계	THING		INDOOR	1	물건
+주사기·청진기	THING		INDOOR	3	물건
+목발·지팡이	THING			2	물건
+지폐·동전	THING		INDOOR	3	물건
+저금통	THING		INDOOR	1	물건
+신용카드	THING		INDOOR	2	물건
+여권·티켓	THING	doc	INDOOR	3	인쇄물
+꽃병	THING		INDOOR	2	장식품
+도자기	THING		INDOOR	3	장식품
+양초	THING		INDOOR	3	장식품
+디퓨저	THING		INDOOR	2	장식품
+부채	THING			2	물건
+풍선	THING			1	장식품
+선물 상자	THING		INDOOR	2	상자
+크리스마스 트리	THING		INDOOR	2	장식품
+눈사람	THING		SNOW	1	장식품
+핼러윈 호박	THING		NIGHT	2	장식품
+해골	THING			2	장식품
+마네킹	THING		INDOOR	1	물건
+허수아비	THING		LANDSCAPE	1	장식품
+종	THING			3	장식품
+트로피·메달	THING		INDOOR	2	장식품
+깃발	THING			1	물건
+담배·재떨이	THING		INDOOR	3	물건
+라이터·성냥	THING		INDOOR	2	물건
+망치	THING		INDOOR	1	공구
+드라이버	THING		INDOOR	1	공구
+렌치·펜치	THING		INDOOR	3	공구
+전동 드릴	THING		INDOOR	1	공구
+톱	THING		INDOOR	3	공구
+도끼	THING			2	공구
+공구함	THING		INDOOR	3	공구
+못·나사	THING		INDOOR	3	공구
+줄자	THING		INDOOR	1	공구
+밧줄	THING			2	물건
+삽	THING			3	공구
+물뿌리개·호스	THING			2	물건
+인형	THING		INDOOR	4	장난감
+피규어	THING		INDOOR	3	장난감
+장난감	THING		INDOOR	2	물건
+미니카	THING		INDOOR	2	장난감
+프라모델	THING		INDOOR	3	장난감
+레고	THING		INDOOR	2	장난감
+보드게임	THING		INDOOR	2	장난감
+카드 (놀이)	THING		INDOOR	2	장난감
+체스·바둑	THING		INDOOR	3	보드게임
+주사위	THING		INDOOR	1	장난감
+퍼즐·큐브	THING		INDOOR	2	장난감
+연	THING		LANDSCAPE	1	장난감
+비눗방울	THING			1	물건
+공	THING			2	운동용품
+축구공	THING			2	공
+농구공	THING			1	공
+야구공	THING			2	공
+배구공	THING			1	공
+테니스공	THING			1	공
+럭비공·미식축구공	THING			2	공
+골프공	THING			1	공
+볼링공·볼링핀	THING		INDOOR	2	운동용품
+당구대	THING		INDOOR	2	운동용품
+라켓	THING			2	운동용품
+탁구채	THING			2	라켓
+골프채	THING			2	운동용품
+야구 글러브	THING			2	운동용품
+야구 방망이	THING			1	운동용품
+골대	THING			2	운동용품
+권투 글러브·샌드백	THING		INDOOR	2	운동용품
+활·화살	THING			2	운동용품
+아령	THING		INDOOR	3	운동용품
+러닝머신	THING		INDOOR	1	운동용품
+운동기구	THING		INDOOR	5	운동용품
+철봉·평균대	THING			3	운동용품
+요가매트	THING		INDOOR	2	운동용품
+헬멧	THING			3	운동용품
+스키·스노보드	THING		SNOW	2	운동용품
+썰매	THING		SNOW	2	운동용품
+스케이트	THING			3	운동용품
+서핑보드	THING		BEACH	1	운동용품
+튜브·물놀이 기구	THING		BEACH	3	운동용품
+노	THING		BEACH	2	운동용품
+원반	THING			2	운동용품
+텐트	THING		LANDSCAPE	2	캠핑용품
+캠핑 의자	THING		LANDSCAPE	2	캠핑용품
+침낭	THING		LANDSCAPE	1	캠핑용품
+아이스박스	THING		LANDSCAPE	2	캠핑용품
+모닥불·화로	THING		NIGHT	4	캠핑용품
+바비큐 그릴	THING		LANDSCAPE	2	캠핑용품
+등산 스틱	THING		LANDSCAPE	2	운동용품
+나침반	THING			1	물건
+낚싯대	THING		BEACH	1	운동용품
+총	THING			4	물건
+검·칼	THING			3	물건
+대포	THING			1	물건
+갑옷·방패	THING			3	물건
+기타	THING		INDOOR	4	악기
+피아노	THING		INDOOR	3	악기
+전자 건반	THING		INDOOR	3	악기
+오르간	THING		INDOOR	3	악기
+바이올린·첼로	THING		INDOOR	3	악기
+드럼	THING		INDOOR	2	악기
+우쿨렐레	THING		INDOOR	1	기타
+하프	THING		INDOOR	1	악기
+아코디언	THING		INDOOR	1	악기
+하모니카	THING		INDOOR	1	악기
+색소폰	THING		INDOOR	1	악기
+트럼펫·트롬본	THING		INDOOR	4	악기
+플루트·클라리넷	THING		INDOOR	4	악기
+타악기	THING		INDOOR	4	악기
+국악기	THING		INDOOR	4	악기
+악보	THING	doc	INDOOR	2	인쇄물
+문서	THING	doc	DOCUMENT	3	인쇄물
+영수증	THING	doc	DOCUMENT	1	인쇄물
+메뉴판	THING	doc	DOCUMENT	1	인쇄물
+명함	THING	doc	DOCUMENT	2	인쇄물
+지도	THING	doc	DOCUMENT	2	인쇄물
+QR코드	THING	doc	DOCUMENT	2	인쇄물
+컴퓨터 화면	THING	screen,doc	DOCUMENT	3	화면
+하늘	SCENE	bg	LANDSCAPE	3	
+구름	SCENE	bg	LANDSCAPE	2	
+노을	SCENE	bg	SUNSET	3	
+무지개	SCENE		LANDSCAPE	1	
+밤하늘	SCENE	bg	NIGHT	4	
+오로라	SCENE		NIGHT	2	
+번개	SCENE		NIGHT	1	
+불꽃놀이	SCENE		NIGHT	1	
+달	SCENE		NIGHT	2	
+바다	SCENE	bg	BEACH	3	
+해변	SCENE	bg	BEACH	3	
+항구	SCENE	bg	BEACH	4	
+절벽	SCENE	bg	LANDSCAPE	2	
+섬	SCENE	bg	BEACH	1	
+산	SCENE	bg	LANDSCAPE	3	
+강·호수	SCENE	bg	LANDSCAPE	3	
+계곡	SCENE	bg	LANDSCAPE	3	
+폭포	SCENE		LANDSCAPE	1	
+동굴	SCENE	bg	LANDSCAPE	1	
+숲	SCENE	bg	LANDSCAPE	3	
+들판	SCENE	bg	LANDSCAPE	4	
+사막	SCENE	bg	LANDSCAPE	2	
+눈 풍경	SCENE	bg	SNOW	3	
+비 오는 날	SCENE	bg		3	
+안개	SCENE	bg	LANDSCAPE	2	
+도시 풍경	SCENE	bg	CITY	3	
+야경	SCENE	bg	NIGHT	3	
+도로	SCENE	bg	CITY	3	
+거리	SCENE	bg,place	CITY	3	
+골목길	SCENE	bg,place	CITY	3	
+횡단보도	SCENE	bg,place	CITY	2	
+공원	SCENE	bg,place	LANDSCAPE	3	
+놀이터	SCENE	bg,place	CITY	2	
+운동장·경기장	SCENE	bg,place	CITY	3	
+수영장	SCENE	bg,place	BEACH	1	
+무대·공연장	SCENE	bg,place	NIGHT	3	
+방	SCENE	bg,place	INDOOR	3	
+거실	SCENE	bg,place	INDOOR	1	
+부엌	SCENE	bg,place	INDOOR	1	
+욕실	SCENE	bg,place	INDOOR	1	
+복도	SCENE	bg,place	INDOOR	2	
+사무실	SCENE	bg,place	INDOOR	3	
+책상 위	SCENE	bg,place	INDOOR	3	
+교실·도서관	SCENE	bg,place	INDOOR	3	
+박물관·전시장	SCENE	bg,place	INDOOR	2	
+헬스장	SCENE	bg,place	INDOOR	2	
+카페	SCENE	bg,place	INDOOR	2	
+식당	SCENE	bg,place	INDOOR	2	
+가게 안	SCENE	bg,place	INDOOR	3	
+차 안	SCENE	bg,place	INDOOR	2	
+시장	SCENE	bg,place	CITY	3	
+역·공항	SCENE	bg,place	CITY	3	
+주차장	SCENE	bg,place	CITY	2	
+캠핑장	SCENE	bg,place	LANDSCAPE	2	
+@동물	ANIMAL			0	
+@바다 동물	ANIMAL			0	동물
+@음료	FOOD			0	음식
+@술	FOOD			0	음료
+@면 요리	FOOD			0	음식
+@국물 요리	FOOD			0	음식
+@고기 요리	FOOD			0	음식
+@밥 요리	FOOD			0	음식
+@식물	PLANT			0	
+@탈것	VEHICLE			0	
+@물건	THING			0	
+@전자제품	THING			0	물건
+@화면	THING			0	전자제품
+@가전제품	THING			0	물건
+@가구	THING			0	물건
+@주방용품	THING			0	물건
+@컵·잔	THING			0	주방용품
+@욕실용품	THING			0	물건
+@문구류	THING			0	물건
+@인쇄물	THING			0	물건
+@패션 소품	THING			0	물건
+@장신구	THING			0	패션 소품
+@운동용품	THING			0	물건
+@악기	THING			0	물건
+@공구	THING			0	물건
+@장식품	THING			0	물건
+@캠핑용품	THING			0	물건
+@거리 시설물	BUILDING			0	

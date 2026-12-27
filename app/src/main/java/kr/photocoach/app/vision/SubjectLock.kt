@@ -10,7 +10,7 @@ import android.hardware.SensorManager
 import android.os.Handler
 import android.os.Looper
 import android.os.SystemClock
-import android.util.Log
+import kr.photocoach.app.L
 import kr.photocoach.core.Cam
 import kr.photocoach.core.CompositionResult
 import kr.photocoach.core.Detections
@@ -328,7 +328,7 @@ class SubjectLock(ctx: Context) : SensorEventListener {
     fun begin(img: Img, box: RectN, g: ViewGeo, R: FloatArray?, faces: List<RectN>, faceYaw: Float, food: Boolean,
               what: SubjectClass = SubjectClass.UNKNOWN, name: String? = null): Boolean {
         val tr = TemplateTracker.create(img, box)
-        if (tr == null) Log.i(Detectors.TAG, "subject: flat template, gyro only")
+        if (tr == null) L.d { "subject: flat template, gyro only" }
         val sh = shapeOf(box, faces, food)
         val k = sh.kind
         val rel = sh.faceRel
@@ -363,7 +363,7 @@ class SubjectLock(ctx: Context) : SensorEventListener {
             lastMeasT = SystemClock.uptimeMillis()
             active = true
         }
-        Log.i(Detectors.TAG, "subject locked kind=$k what=$what name=$name box=$box template=${tr != null} gyro=${R != null}")
+        L.d { "subject locked kind=$k what=$what name=$name box=$box template=${tr != null} gyro=${R != null}" }
         return true
     }
 
@@ -391,7 +391,7 @@ class SubjectLock(ctx: Context) : SensorEventListener {
             notAlignedSince = SystemClock.uptimeMillis()
             lastHint = null
         }
-        Log.i(Detectors.TAG, "subject target keep=${c.keep} hint=${c.hint} box=${c.box} sub=$sb why=${c.reason}")
+        L.d { "subject target keep=${c.keep} hint=${c.hint} box=${c.box} sub=$sb why=${c.reason}" }
     }
 
     /** 지금 고정된 대상 이름 (없으면 null) */
@@ -445,7 +445,7 @@ class SubjectLock(ctx: Context) : SensorEventListener {
                 val r = tr.track(img, null, wide = false)
                 if (r != null && r.score >= 0.72f) {
                     meas = r.box; score = r.score
-                    Log.d(Detectors.TAG, "subject: re-found off-gyro score=${"%.2f".format(r.score)}")
+                    L.d { "subject: re-found off-gyro score=${"%.2f".format(r.score)}" }
                 }
             }
         }
@@ -473,7 +473,7 @@ class SubjectLock(ctx: Context) : SensorEventListener {
             val dt = synchronized(times) { if (count > 0) (times[head] - SystemClock.elapsedRealtimeNanos()) / 1_000_000 else 0L }
             rotationAt(Long.MAX_VALUE / 2, lat)
             val m0 = meas
-            Log.d(Detectors.TAG, "trk: vis=$visible miss=$missesNow p=${p?.let { "%.2f,%.2f".format(it.cx, it.cy) }} m=${m0?.let { "%.2f,%.2f".format(it.cx, it.cy) }} sc=${"%.2f".format(score)} local=$local hasR=$hasR dRlatest=${"%.1f".format(Cam.angleDeg(R, lat))}° sensorAhead=${dt}ms")
+            L.d { "trk: vis=$visible miss=$missesNow p=${p?.let { "%.2f,%.2f".format(it.cx, it.cy) }} m=${m0?.let { "%.2f,%.2f".format(it.cx, it.cy) }} sc=${"%.2f".format(score)} local=$local hasR=$hasR dRlatest=${"%.1f".format(Cam.angleDeg(R, lat))}° sensorAhead=${dt}ms" }
         }
         synchronized(lk) {
             if (!active) return null
@@ -500,7 +500,7 @@ class SubjectLock(ctx: Context) : SensorEventListener {
                 }
                 val now = SystemClock.uptimeMillis()
                 if (score >= 0.8f && now - lastRefresh > 1500 && tr != null) {
-                    if (!tr.refresh(img, m) && DEBUG) Log.d(Detectors.TAG, "trk: refresh refused (would drift)")
+                    if (!tr.refresh(img, m) && DEBUG) L.d { "trk: refresh refused (would drift)" }
                     lastRefresh = now
                 }
             } else {
@@ -536,7 +536,7 @@ class SubjectLock(ctx: Context) : SensorEventListener {
                 if (fEst.size >= 3) {
                     val med = fEst.sorted()[fEst.size / 2]
                     if (abs(med - zoomK) > zoomK * 0.08f) {
-                        Log.d(Detectors.TAG, "subject: zoom ${"%.2f".format(zoomK)} → ${"%.2f".format(med)}")
+                        L.d { "subject: zoom ${"%.2f".format(zoomK)} → ${"%.2f".format(med)}" }
                         zoomK = med
                         // 초점거리가 바뀌면 같은 측정으로 방향을 다시 계산 (구도 박스는 대상 기준이라 그대로)
                         subj = Glide(null, anchorOf(m, g, R), SystemClock.uptimeMillis())
