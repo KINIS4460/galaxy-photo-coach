@@ -25,7 +25,7 @@ import kotlin.math.min
 /**
  * 인식 모델: 화면 한 부분이 이름 목록(Vocab, 864개) 중 무엇인지.
  * 두 가지가 있다 (같은 이름 목록 · 같은 점수 눈금):
- *  - 작은 모델 (student.onnx, 224px, 30MB) — 큰 모델을 흉내 내도록 학습한 것. 빨라서 실시간 구도에 쓴다.
+ *  - 작은 모델 (student.onnx, 224px, 35MB) — 큰 모델을 흉내 내도록 학습한 것. 빨라서 실시간 구도에 쓴다.
  *  - 큰 모델 (big.onnx, 256px) — 학습 없이 그대로 가져온 SigLIP2 SO400M 의 그림 부분 (Apache-2.0).
  *    훨씬 잘 맞히지만 느려서, 대상 고르기·직접 고르기에서 이름을 붙일 때만 쓴다.
  * 모델 안에서 정규화 · 이름표 비교까지 하므로 여기서는 잘라서 넣고 확률만 계산한다.
@@ -147,7 +147,7 @@ class Recognizer private constructor(
 
     /** 한 모델을 부르고 · 미리 부르고 · (큰 모델은) 한동안 안 쓰면 내려놓는 자리 */
     private class Slot(
-        val asset: String, val res: Int, val maxBatch: Int, val threads: Int, val label: String, val mapped: Boolean, val letter: Boolean,
+        val asset: String, val res: Int, val maxBatch: Int, val threads: Int, val label: String, val letter: Boolean,
         /** 목록의 이름을 그대로 쓸 만큼 · 넓은 이름을 쓸 만큼 확신 */
         val leaf: Float, val wide: Float,
         /** 이만큼(MB) 남아 있을 때만 부른다 (0 = 따지지 않음) */
@@ -241,9 +241,9 @@ class Recognizer private constructor(
         /** 큰 모델이 받는 한 변 (tools/export_teacher.py BIG_RES) */
         const val BIG_RES = 256
 
-        private val SMALL = Slot("recog/student.onnx", RES, 6, 4, "small", mapped = false, letter = false, leaf = 0.45f, wide = 0.7f)
+        private val SMALL = Slot("recog/student.onnx", RES, 6, 4, "small", letter = false, leaf = 0.45f, wide = 0.7f)
         /** 큰 모델은 상자 밖을 회색으로 가리면 더 잘 맞힌다 (Open Images 480 상자: 0.56 → 0.63, 긴 키보드가 특히) */
-        private val BIG = Slot("recog/big.onnx", BIG_RES, 2, 4, "big", mapped = true, letter = true, leaf = 0.4f, wide = 0.7f, needMb = BIG_NEED_MB)
+        private val BIG = Slot("recog/big.onnx", BIG_RES, 2, 4, "big", letter = true, leaf = 0.4f, wide = 0.7f, needMb = BIG_NEED_MB)
 
         @Volatile private var vocab: Vocab? = null
 
@@ -299,25 +299,13 @@ class Recognizer private constructor(
                 addConfigEntry("session.intra_op.allow_spinning", "0")
                 addConfigEntry("session.inter_op.allow_spinning", "0")
             }
-            val session = if (slot.mapped) {
-                // 큰 모델은 APK 안의 파일을 그대로 메모리에 비춰 읽는다 (압축 안 함 — build.gradle noCompress) → 복사본을 따로 안 만든다
-                val buf = ctx.assets.openFd(slot.asset).use { fd ->
-                    FileInputStream(fd.fileDescriptor).channel.use { ch -> ch.map(FileChannel.MapMode.READ_ONLY, fd.startOffset, fd.declaredLength) }
-                }
-                env.createSession(buf, opts)
-            } else {
-                // 모델은 앱을 깔거나 고칠 때마다 한 번 파일로 꺼내 둔다 (세션은 파일에서 읽음)
-                val stamp = ctx.packageManager.getPackageInfo(ctx.packageName, 0).lastUpdateTime
-                val dir = File(ctx.noBackupFilesDir, "recog").apply { mkdirs() }
-                val f = File(dir, "student-$stamp.onnx")
-                if (!f.exists()) {
-                    dir.listFiles()?.forEach { it.delete() }
-                    val tmp = File(dir, "student.part")
-                    ctx.assets.open(slot.asset).use { i -> tmp.outputStream().use { o -> i.copyTo(o, 1 shl 16) } }
-                    if (!tmp.renameTo(f)) throw IllegalStateException("model copy failed")
-                }
-                env.createSession(f.absolutePath, opts)
+            // 모델은 APK 안의 파일을 그대로 메모리에 비춰 읽는다 (압축 안 함 — build.gradle noCompress) → 복사본을 따로 안 만든다.
+            // 1.8까지는 작은 모델을 파일로 꺼내 뒀는데, 꺼낸 직후 폰이 꺼지면 앞부분만 남아서 그 뒤로 아예 못 불렀다.
+            File(ctx.noBackupFilesDir, "recog").let { if (it.exists()) it.deleteRecursively() }
+            val buf = ctx.assets.openFd(slot.asset).use { fd ->
+                FileInputStream(fd.fileDescriptor).channel.use { ch -> ch.map(FileChannel.MapMode.READ_ONLY, fd.startOffset, fd.declaredLength) }
             }
+            val session = env.createSession(buf, opts)
             val r = Recognizer(env, session, names, slot.res, slot.maxBatch, slot.label, slot.letter, slot.leaf, slot.wide)
             L.d { "recog[${slot.label}]: loaded ${names.words.size} words in ${(System.nanoTime() - t0) / 1_000_000}ms" }
             return r

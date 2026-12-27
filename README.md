@@ -29,7 +29,7 @@
 
 ## 설치
 
-1. 폰에서 **[앱 받기](https://github.com/KINIS4460/galaxy-photo-coach/releases/latest/download/photo-coach.apk)** 를 누릅니다. (555MB, 안드로이드 11 이상 갤럭시. 용량이 부담되면 **[가벼운 버전](https://github.com/KINIS4460/galaxy-photo-coach/releases/latest/download/photo-coach-light.apk)** 65MB)
+1. 폰에서 **[앱 받기](https://github.com/KINIS4460/galaxy-photo-coach/releases/latest/download/photo-coach.apk)** 를 누릅니다. (561MB, 안드로이드 11 이상 갤럭시. 용량이 부담되면 **[가벼운 버전](https://github.com/KINIS4460/galaxy-photo-coach/releases/latest/download/photo-coach-light.apk)** 69MB)
 2. 받은 파일을 엽니다. "출처를 알 수 없는 앱" 창이 나오면 [설정]을 누르고 **이 출처 허용**을 켠 다음 뒤로 갑니다.
 3. [설치]를 누릅니다. Play 프로텍트 창이 나오면 [세부정보 더보기] → [무시하고 설치]를 누릅니다.
 
@@ -38,7 +38,7 @@
 **설치가 안 될 때**
 
 - 갤럭시에서 "보안 위험 자동 차단" 때문에 막히면: 설정 → 보안 및 개인정보 보호 → 보안 위험 자동 차단을 잠깐 끄고 설치한 다음, 다시 켜면 됩니다.
-- 빈 공간이 모자라면: 설치할 때 1.2GB쯤 필요하니 [가벼운 버전](https://github.com/KINIS4460/galaxy-photo-coach/releases/latest/download/photo-coach-light.apk)(65MB)으로 해 보세요. 구도 박스와 색감 보정은 똑같고, 물건 이름을 맞히는 것만 덜 정확합니다. 나중에 큰 쪽을 그 위에 덮어서 설치해도 됩니다.
+- 빈 공간이 모자라면: 설치할 때 1.2GB쯤 필요하니 [가벼운 버전](https://github.com/KINIS4460/galaxy-photo-coach/releases/latest/download/photo-coach-light.apk)(69MB)으로 해 보세요. 구도 박스와 색감 보정은 똑같고, 물건 이름을 맞히는 것만 덜 정확합니다. 나중에 큰 쪽을 그 위에 덮어서 설치해도 됩니다.
 - 설치가 끝나면 받은 apk 파일은 지워도 됩니다.
 - 그래도 안 되면 [Issues](../../issues)나 유튜브 댓글로 알려 주세요.
 
